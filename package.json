@@ -1,0 +1,1 @@
+{"name":"benix-shop","version":"9.0.0","private":true,"engines":{"node":">=22"},"scripts":{"start":"node server.js","build:static":"node build-static.js"}}

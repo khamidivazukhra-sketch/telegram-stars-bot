@@ -1,0 +1,1 @@
+const fs=require('node:fs');const raw=process.env.API_BASE_URL||'';const url=new URL(raw);if(url.protocol!=='https:')throw Error('API_BASE_URL must use HTTPS');fs.writeFileSync('public/config.js','window.BENIX_API_BASE='+JSON.stringify(url.origin)+';\n');

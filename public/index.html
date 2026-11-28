@@ -1,879 +1,225 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Games & Stars Shop</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;background:#030303;color:#eee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BENIX SHOP</title><style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap');
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#242522;background:radial-gradient(ellipse at 5% 0%,#e9ddd0,transparent 50%),#f2f3f0;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}button:active{transform:scale(.96)}button{transition:transform .2s,background .2s}main{max-width:780px;margin:auto;padding:24px 18px 120px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-family:Georgia,serif;font-size:29px;letter-spacing:5px}.muted{color:#777;font-size:12px}.glass{background:#ffffffa8;border:1px solid #ffffffd9;box-shadow:0 8px 32px #34342b0b;backdrop-filter:blur(24px);border-radius:26px}.round{width:40px;height:40px;border-radius:50%;background:#ffffffaa;display:grid;place-items:center}.hero{padding:26px;background:linear-gradient(120deg,#e2d6c7,#f8f6f0);overflow:hidden;position:relative;margin-bottom:24px}.hero h1{font:36px/1.05 Georgia;margin:12px 0;letter-spacing:-1px}.hero p{margin-bottom:0;color:#68665f}.filters{display:flex;gap:8px;overflow:auto;margin:14px 0}.pill{white-space:nowrap;padding:11px 17px;border-radius:30px;background:#fff9}.active,.primary{background:#242522;color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{padding:7px;overflow:hidden;animation:enter .35s ease both}.photo{position:relative;aspect-ratio:4/5;background:#e6e5e0;border-radius:20px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.photo:hover img{transform:scale(1.045)}.heart{position:absolute;right:8px;top:8px}.info{padding:10px 5px 6px}.info h3{font-size:14px;margin:0 0 7px;font-weight:550}.price{font-weight:650}.line{display:flex;align-items:center;justify-content:space-between;gap:8px}.plus{background:#242522;color:white;border-radius:50%;width:32px;height:32px;font-size:20px}.nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,540px);display:flex;justify-content:space-around;padding:10px;z-index:5;background:#ffffffe0}.nav button{background:transparent;display:grid;justify-items:center;gap:5px;font-size:10px;color:#888;min-width:55px}.nav button.on{color:#111}.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}.primary{padding:15px 20px;border-radius:30px;width:100%;margin-top:12px}.empty{text-align:center;padding:45px 15px;color:#777}.cartrow{display:flex;gap:13px;padding:12px;margin:10px 0}.cartrow img{width:84px;height:100px;object-fit:cover;border-radius:15px}.cartrow>div{flex:1}.summary{padding:20px;margin-top:18px}input,select{width:100%;padding:13px;border-radius:15px;border:1px solid #ddd;background:#fff9;margin:5px 0 12px;outline:none}label{font-size:12px;color:#666}.adminbox{padding:20px}.sectiontitle{font-size:22px;font-weight:550;letter-spacing:-.7px}dialog{border:1px solid white;border-radius:28px;background:#f7f7f2f5;backdrop-filter:blur(25px);padding:20px;width:min(90%,420px);color:#222}dialog::backdrop{background:#2225;backdrop-filter:blur(6px)}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 
-/* PC va noutbuklarda telefon o'lchamini simulyatsiya qilish uchun o'rab turuvchi qism */
-body{display:flex;justify-content:center;align-items:center}
-.app-container{width:100%;max-width:460px;height:100%;max-height:100vh;background:radial-gradient(circle at 50% 12%,#292929 0,#111 46%,#050505 100%);position:relative;overflow-y:auto;overflow-x:hidden;box-shadow:0 0 40px rgba(0,0,0,0.8)}
 
-@media(min-width:461px){
-  .app-container{height:92vh;border-radius:36px;border:10px solid #1a1a1a}
+
+:root{
+  --bg:#eef0f4;
+  --bg2:#f7f8fb;
+  --ink:#14151a;
+  --panel:rgba(255,255,255,.42);
+  --panel-strong:rgba(255,255,255,.62);
+  --edge:rgba(255,255,255,.55);
+  --edge-soft:rgba(255,255,255,.35);
+  --accent:#181a20;
+  --accent-soft:rgba(24,26,32,.08);
+  --inverse:#fff;
+  --sub:#6e7381;
+  --shadow:0 18px 48px rgba(17,18,27,.10);
+  --shadow-soft:0 10px 30px rgba(17,18,27,.07);
 }
-
-button,input{font:inherit}
-button{cursor:pointer}
-
-.screen{display:none;width:100%;min-height:100%;padding:16px;position:absolute;top:0;left:0;background:radial-gradient(circle at 50% 12%,#292929 0,#111 46%,#050505 100%);animation:fade .28s ease;padding-bottom:70px}
-.screen.active-screen{display:block;position:relative}
-
-#home{display:flex;align-items:center;justify-content:center;text-align:center;min-height:100%;padding:24px}
-.home-content{width:100%;max-width:430px}
-.logo{width:82px;height:82px;margin:auto auto 22px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#aaa,#555);box-shadow:0 18px 60px #0009}
-.logo svg{width:38px;fill:#111}
-.home-content h1{font-size:clamp(36px,10vw,52px);letter-spacing:-1px;background:linear-gradient(90deg,#fff,#888,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
-.subtitle{margin-top:10px;color:#858585;font-size:14px}
-.dots{display:flex;gap:7px;justify-content:center;margin:18px 0 24px}
-.dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.25;animation:dots 1.3s infinite}
-.dot:nth-child(2){animation-delay:.2s}
-.dot:nth-child(3){animation-delay:.4s}
-
-.button{width:100%;max-width:300px;height:54px;margin:9px auto;border:0;border-radius:18px;background:linear-gradient(135deg,#fff,#c9c9c9);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 14px 35px #0008}
-.button:active{transform:scale(.97)}
-.dark-button{background:linear-gradient(145deg,#222,#0e0e0e);color:#eee;border:1px solid #ffffff18}
-.stars-home{background:radial-gradient(circle at 15% 0,#ffffff12,transparent 34%),linear-gradient(145deg,#232323,#0a0a0a)}
-.header{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;width:100%;margin:0 auto 15px}
-.back{width:44px;height:44px;border-radius:14px;border:1px solid #ffffff14;background:#ffffff09;color:#fff;font-size:20px}
-.title{text-align:center;font-weight:800;font-size:19px}
-.center{width:100%;margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.info{color:#888;font-size:14px;margin-bottom:16px}
-.restart{width:200px;height:48px;border-radius:16px;border:1px solid #ffffff12;background:#ffffff08;color:#fff;font-weight:700;margin-top:22px}
-
-.puzzle{width:min(82vw,300px);aspect-ratio:1;padding:7px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;border-radius:24px;background:#ffffff08;border:1px solid #ffffff10}
-.tile{border:0;border-radius:16px;background:linear-gradient(145deg,#fff,#aaa);color:#111;font-size:30px;font-weight:900}
-.empty{opacity:0}
-.xo-menu h2{font-size:29px}
-.xo-menu p{color:#888;margin-top:5px}
-.choose{margin-top:20px;color:#aaa;font-size:12px}
-.sizes{display:flex;gap:10px;margin:12px 0;justify-content:center}
-.size{width:85px;height:48px;border-radius:14px;border:1px solid #ffffff12;background:#ffffff08;color:#fff;font-weight:800}
-.size.active{background:#fff;color:#111}
-.board{width:min(85vw,320px);aspect-ratio:1;margin:auto;display:grid;gap:6px;padding:6px;border-radius:22px;background:#ffffff08;border:1px solid #ffffff10}
-.cell{border:0;border-radius:13px;background:#ffffff0f;color:#fff;font-size:clamp(24px,8vw,42px);font-weight:900}
-.cell.x{background:linear-gradient(145deg,#fff,#aaa);color:#111}
-.cell.o{background:linear-gradient(145deg,#333,#111)}
-
-.mine-wrapper{width:100%;display:flex;flex-direction:column;position:relative;padding-bottom:90px}
-.tab-content{display:none}
-.tab-content.active{display:block}
-.mine-card,.list-card{background:linear-gradient(145deg,#ffffff0d,#ffffff02);border:1px solid #ffffff0e;border-radius:25px;padding:20px}
-.coin-label{font-size:11px;letter-spacing:2px;color:#777;font-weight:800}
-.coin-balance{font-size:48px;font-weight:900;margin:4px 0 12px}
-.hammer{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:15px auto 22px;background:linear-gradient(145deg,#2a2a2a,#141414);border:1px solid #ffffff1b;box-shadow:0 24px 50px #000a,inset 0 2px 4px #fff1}
-.hammer svg{width:64px;fill:#ddd}
-.energy{display:flex;justify-content:space-between;color:#888;font-size:11px;margin-bottom:7px}
-.bar{height:8px;background:#ffffff08;border:1px solid #ffffff08;border-radius:99px;overflow:hidden}
-.fill{height:100%;background:linear-gradient(90deg,#777,#fff)}
-.bottom-nav{position:absolute;left:16px;right:16px;bottom:16px;height:68px;border:1px solid #ffffff0e;border-radius:22px;background:#121212ee;backdrop-filter:blur(20px);display:flex;z-index:99}
-.nav-item{flex:1;border:0;background:none;color:#666;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.nav-item.active{color:#fff}
-.nav-item svg{width:22px;height:22px;fill:currentColor}
-.exchange-grid{display:grid;gap:11px}
-.exchange-card{display:flex;align-items:center;justify-content:space-between;padding:16px;border-radius:20px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);border:1px solid #ffffff0d}
-.exchange-left{display:flex;align-items:center;gap:12px}
-.exchange-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#ffffff09;border:1px solid #ffffff0c}
-.exchange-title{font-size:14px;font-weight:800}
-.exchange-sub{font-size:11px;color:#777;margin-top:2px}
-.exchange-btn{padding:10px 15px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff12;color:#fff;font-weight:800}
-
-.stars-page{background:radial-gradient(circle at 50% 0,#ffffff12,transparent 30%),#070707;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
-.stars-wrap{width:100%;padding-bottom:50px;display:flex;flex-direction:column;align-items:center}
-.stars-step{display:none;width:100%}
-.stars-step.active{display:block;animation:fade .25s}
-
-.shop-subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin:14px 0 6px;background:#ffffff06;padding:4px;border-radius:16px;border:1px solid #ffffff0a}
-.shop-subtab{padding:8px 4px;border-radius:12px;border:0;background:transparent;color:#777;font-weight:800;font-size:11px;text-align:center;transition:.2s}
-.shop-subtab.active{background:#fff;color:#111}
-.shop-tabpane{display:none;width:100%}
-.shop-tabpane.active{display:block;animation:fade .2s}
-
-.balance-card{padding:18px;border-radius:23px;background:linear-gradient(145deg,#1c1c1c,#0d0d0d);border:1px solid #ffffff13;box-shadow:0 22px 65px #0008;width:100%}
-.balance-top{display:flex;justify-content:space-between;align-items:center;color:#777;font-size:10px;letter-spacing:1px;font-weight:800}
-.balance-value{font-size:30px;font-weight:900;color:#fff;margin-top:5px}
-.balance-add{margin-top:13px;width:100%;height:48px;border-radius:15px;background:#fff;color:#111;border:0;font-weight:900}
-.hero{margin-top:12px;padding:24px 18px;text-align:center;border-radius:28px;background:radial-gradient(circle at 50% 0,#ffffff10,transparent 43%),linear-gradient(145deg,#1c1c1c,#090909);border:1px solid #ffffff11;width:100%}
-.hero-star{font-size:55px;filter:drop-shadow(0 8px 26px #fff2);animation:float 3s ease-in-out infinite}
-.hero small{display:block;margin-top:10px;color:#777;font-size:9px;letter-spacing:3px;font-weight:900}
-.hero h2{font-size:28px;margin-top:5px}
-.hero p{color:#777;font-size:12px;line-height:1.5;margin-top:7px}
-.section-title{margin:17px 2px 9px;color:#888;font-size:10px;letter-spacing:1.4px;font-weight:900;width:100%;text-align:left}
-
-.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.pack{position:relative;min-height:120px;text-align:left;padding:14px;border-radius:21px;border:1px solid #ffffff0f;background:linear-gradient(145deg,#ffffff0a,#ffffff03);color:#fff;width:100%}
-.pack:active{transform:scale(.985)}
-.pack .tag{position:absolute;top:0;right:0;padding:4px 7px;border-bottom-left-radius:11px;background:#fff;color:#111;font-size:7px;font-weight:900}
-.pack .star{font-size:22px}
-.pack strong{display:block;margin-top:8px;font-size:15px}
-.pack .pprice{margin-top:6px;font-size:12px;font-weight:800;color:#ddd}
-.pack .ton{display:block;margin-top:3px;color:#666;font-size:9px}
-
-.premium-list{display:grid;gap:10px;width:100%}
-.premium{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:20px;background:linear-gradient(145deg,#ffffff09,#ffffff03);border:1px solid #ffffff0f}
-.premium .icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:#ffffff09}
-.premium-info{flex:1}
-.premium-info strong{display:block;font-size:14px}
-.premium-info small{display:block;color:#777;font-size:10px;margin-top:4px}
-.premium button{padding:11px 12px;border-radius:12px;background:#fff;color:#111;border:0;font-weight:900}
-.notice{margin-top:11px;padding:12px 14px;border-radius:17px;background:#ffffff04;border:1px solid #ffffff08;color:#666;font-size:10px;line-height:1.45;width:100%}
-
-.step-card{padding-bottom:25px;width:100%}
-.iconbox{width:66px;height:66px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(145deg,#292929,#0b0b0b);border:1px solid #ffffff10;font-size:30px;margin:22px auto 12px}
-.step-card .label{text-align:center;font-size:9px;letter-spacing:2px;color:#666;font-weight:900}
-.step-card h2{text-align:center;font-size:24px;margin-top:7px}
-.step-desc{text-align:center;color:#777;font-size:12px;margin-top:6px}
-.selected{display:flex;align-items:center;gap:12px;padding:14px;margin-top:19px;border-radius:19px;background:#ffffff05;border:1px solid #ffffff09}
-.selected .icon{font-size:25px}
-.selected strong{display:block;font-size:15px}
-.selected small{display:block;color:#777;margin-top:3px;font-size:10px}
-.label-input{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:1px;margin:18px 2px 6px}
-.inputbox{display:flex;align-items:center;min-height:56px;padding:0 14px;border-radius:17px;background:#0e0e0e;border:1px solid #ffffff10}
-.inputbox span{color:#777;font-weight:800}
-.inputbox input,.amount-input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:16px;padding:0 8px}
-
-.modes-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.mode-btn{padding:12px;border-radius:14px;background:#ffffff05;border:1px solid #ffffff0d;color:#777;font-weight:800;font-size:12px;text-align:center;cursor:pointer;transition:.2s}
-.mode-btn.active{background:#fff;color:#111;border-color:#fff}
-
-.warning{display:flex;gap:10px;margin-top:10px;padding:13px;border-radius:16px;background:#ffffff04;border:1px solid #ffffff07}
-.warning strong{font-size:11px}
-.warning p{color:#777;font-size:10px;margin-top:3px;line-height:1.45}
-.primary{width:100%;min-height:56px;margin-top:13px;border:0;border-radius:18px;background:linear-gradient(145deg,#fff,#d0d0d0);color:#111;font-weight:900}
-
-.payment-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.summary{padding:13px;border-radius:16px;background:#ffffff05;border:1px solid #ffffff08}
-.summary span{display:block;color:#666;font-size:9px;letter-spacing:1px}
-.summary strong{display:block;margin-top:4px;font-size:14px}
-.card{margin-top:11px;padding:20px;border-radius:21px;background:radial-gradient(circle at 90% 10%,#ffffff09,transparent 32%),linear-gradient(145deg,#242424,#0b0b0b);border:1px solid #ffffff12}
-.card-head,.card-foot{display:flex;justify-content:space-between;align-items:center;color:#6f6f6f;font-size:8px;letter-spacing:1.3px;font-weight:900}
-.copy{cursor:pointer;color:#aaa}
-.card-number{margin-top:20px;font-size:18px;letter-spacing:2px;font-weight:800;color:#eee}
-.card-foot{margin-top:18px}
-
-.upload{display:block;margin-top:11px}
-.upload input{display:none}
-.upload-box{min-height:128px;border-radius:20px;border:1px dashed #ffffff17;background:#ffffff04;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#aaa}
-.upload-box b{font-size:13px;color:#ddd}
-.upload-box small{color:#666;font-size:9px;margin-top:4px}
-.preview{display:none;position:relative;border-radius:20px;overflow:hidden;border:1px solid #ffffff10;background:#111}
-.preview img{display:block;width:100%;max-height:290px;object-fit:contain}
-.preview span{position:absolute;left:10px;top:10px;padding:6px 9px;border-radius:10px;background:#000b;color:#fff;font-size:9px;font-weight:800}
-
-.amount-box{margin-top:19px;padding:14px;border-radius:17px;background:#ffffff04;border:1px solid #ffffff08}
-.amount-box small{display:block;color:#666;font-size:9px}
-.amount-box input{margin-top:6px}
-.success{text-align:center;padding-top:40px}
-.success .iconbox{background:linear-gradient(145deg,#fff,#aaa);color:#111}
-.toast{position:fixed;z-index:9999;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;padding:12px 15px;border-radius:14px;background:#181818f5;border:1px solid #ffffff12;color:#fff;font-size:11px;max-width:calc(100% - 40px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes shine{0%{background-position:200% center}100%{background-position:-200% center}}
-@keyframes dots{0%,100%{opacity:.2;transform:none}50%{opacity:1;transform:translateY(-5px)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-</style>
-</head>
-<body>
-
-<div class="app-container">
-<section id="home" class="screen active-screen"><div class="home-content">
-<div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/></svg></div>
-<h1>Coming Soon</h1><p class="subtitle" id="welcomeSubtitle">Something amazing is on the way</p><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-<button class="button" onclick="openPuzzle()">🧩 Play Puzzle</button>
-<button class="button dark-button" onclick="openXO()">✕ X-O Game</button>
-<button class="button dark-button stars-home" onclick="openStarsShop()">⭐ Stars Shop</button>
-<button class="button dark-button" onclick="openMining()">⛏ Mining Game</button>
-</div></section>
-
-<section id="puzzleScreen" class="screen"><div class="header"><button class="back" onclick="goHome()">←</button><div class="title">Puzzle</div><div></div></div><div class="center"><div class="info">Arrange the numbers from 1 to 8</div><div id="puzzle" class="puzzle"></div><button class="restart" onclick="startPuzzle()">↻ Restart Puzzle</button></div></section>
-
-<section id="xoMenu" class="screen"><div class="header"><button class="back" onclick="goHome()">←</button><div class="title">X-O Game</div><div></div></div><div class="center xo-menu"><div style="font-size:62px">✕◯</div><h2>Challenge PC</h2><p>Choose board size</p><div class="choose">Board size</div><div class="sizes"><button class="size active" onclick="selectSize(3,this)">3 × 3</button><button class="size" onclick="selectSize(4,this)">4 × 4</button><button class="size" onclick="selectSize(5,this)">5 × 5</button></div><button class="button" onclick="startXO()">Start Game</button></div></section>
-<section id="xoGame" class="screen"><div class="header"><button class="back" onclick="openXO()">←</button><div class="title">X-O</div><div id="mySymbol" style="text-align:right;font-weight:900">X</div></div><div class="center"><div id="status" class="info">Your turn</div><div id="board" class="board"></div><button class="restart" onclick="startXO()">↻ Restart</button></div></section>
-
-<section id="mineScreen" class="screen"><div class="header"><button class="back" onclick="goHome()">←</button><div class="title" id="mineTitle">Mining</div><div></div></div><div class="mine-wrapper">
-<div id="tabMining" class="tab-content active"><div class="mine-card"><div class="coin-label">Mined Balance</div><div class="coin-balance" id="userCoins">0</div><button class="hammer" onclick="tapCoin(event)"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3l3.7 3.7-3 3L1.7 4.7C.6 7.1 1 10.1 3 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.4-.4.4-1 0-1.4z"/></svg></button><div class="energy"><span>Energy</span><span id="energyText">100 / 100</span></div><div class="bar"><div id="energyFill" class="fill" style="width:100%"></div></div></div></div>
-<div id="tabBoosts" class="tab-content"><div class="exchange-grid"><div class="exchange-card"><div class="exchange-left"><div class="exchange-icon">⚡</div><div><div class="exchange-title">Multitap</div><div class="exchange-sub">+1 tap power</div></div></div><button id="btnMultitap" class="exchange-btn" onclick="buyMultitap()">100</button></div><div class="exchange-card"><div class="exchange-left"><div class="exchange-icon">🔋</div><div><div class="exchange-title">Energy Limit</div><div class="exchange-sub">+50 max energy</div></div></div><button id="btnEnergy" class="exchange-btn" onclick="buyEnergy()">150</button></div></div></div>
-<div id="tabExchange" class="tab-content"><div class="exchange-grid"><div class="exchange-card"><div class="exchange-left"><div class="exchange-icon">⭐</div><div><div class="exchange-title">25 Stars Gift</div><div class="exchange-sub">250,000 Coins</div></div></div><button class="exchange-btn" onclick="requestExchange(250000)">250K</button></div><div class="exchange-card"><div class="exchange-left"><div class="exchange-icon">⭐</div><div><div class="exchange-title">50 Stars Gift</div><div class="exchange-sub">450,000 Coins</div></div></div><button class="exchange-btn" onclick="requestExchange(450000)">450K</button></div><div class="exchange-card"><div class="exchange-left"><div class="exchange-icon">⭐</div><div><div class="exchange-title">100 Stars Gift</div><div class="exchange-sub">750,000 Coins</div></div></div><button class="exchange-btn" onclick="requestExchange(750000)">750K</button></div></div></div>
-<div class="bottom-nav"><button class="nav-item active" onclick="switchTab('tabMining','Mining',this)">⛏<span>Mining</span></button><button class="nav-item" onclick="switchTab('tabBoosts','Boosts',this)">⚡<span>Boosts</span></button><button class="nav-item" onclick="switchTab('tabExchange','Exchange',this)">⭐<span>Exchange</span></button></div>
-</div></section>
-
-<section id="starsShop" class="screen stars-page">
-<div class="header"><button class="back" onclick="goHome()">←</button><div class="title">Stars Shop</div><div>⭐</div></div>
-<div class="stars-wrap">
-  <div id="starsHome" class="stars-step active">
-    <div class="balance-card">
-      <div class="balance-top"><span>YOUR BALANCE</span><span>UZS</span></div>
-      <div id="secureBalance" class="balance-value">0 UZS</div>
-      <button class="balance-add" onclick="startDeposit()">＋ Balansni to‘ldirish</button>
-    </div>
-    <div class="hero">
-      <div class="hero-star">⭐</div>
-      <small>TELEGRAM STARS & MORE</small>
-      <h2 id="heroTitle">Stars Shop</h2>
-      <p>Stars, sovg'alar va premium paketlarni qulay xarid qiling.</p>
-    </div>
-
-    <div class="shop-subtabs">
-      <button id="subtabBtnStars" class="shop-subtab active" onclick="switchShopSubtab('stars')">⭐ Stars</button>
-      <button id="subtabBtnGifts" class="shop-subtab" onclick="switchShopSubtab('gifts')">🎁 Giftlar</button>
-      <button id="subtabBtnPremiums" class="shop-subtab" onclick="switchShopSubtab('premiums')">👑 Premium</button>
-    </div>
-
-    <div id="shopPaneStars" class="shop-tabpane active">
-      <div class="section-title" style="margin-top:10px">STARS PAKETLARI</div>
-      <div class="pack-grid">
-        <button class="pack" onclick="selectStarsPack(50,10000)"><div class="star">⭐</div><strong>50 Stars</strong><div class="pprice">10 000 UZS</div><span class="ton">0.57 TON</span></button>
-        <button class="pack" onclick="selectStarsPack(100,19500)"><span class="tag">POPULAR</span><div class="star">⭐</div><strong>100 Stars</strong><div class="pprice">19 500 UZS</div><span class="ton">1.14 TON</span></button>
-        <button class="pack" onclick="selectStarsPack(200,39500)"><div class="star">⭐</div><strong>200 Stars</strong><div class="pprice">39 500 UZS</div><span class="ton">2.30 TON</span></button>
-        <button class="pack" onclick="selectStarsPack(300,59500)"><div class="star">⭐</div><strong>300 Stars</strong><div class="pprice">59 500 UZS</div><span class="ton">3.46 TON</span></button>
-        <button class="pack" onclick="selectStarsPack(500,99000)"><span class="tag">HOT</span><div class="star">⭐</div><strong>500 Stars</strong><div class="pprice">99 000 UZS</div><span class="ton">5.76 TON</span></button>
-        <button class="pack" onclick="selectStarsPack(1000,197500)"><span class="tag">BEST</span><div class="star">⭐</div><strong>1000 Stars</strong><div class="pprice">197 500 UZS</div><span class="ton">11.52 TON</span></button>
-      </div>
-    </div>
-
-    <div id="shopPaneGifts" class="shop-tabpane">
-      <div class="section-title" style="margin-top:10px">TELEGRAM SOVG'ALAR</div>
-      <div class="pack-grid">
-        <button class="pack" onclick="selectGift('💖 Pushti yurak', 3000)"><div class="star">💖</div><strong>Pushti yurak</strong><div class="pprice">3 000 UZS</div><span class="ton">15 Stars</span></button>
-        <button class="pack" onclick="selectGift('🧸 Ayiqcha', 3000)"><span class="tag">TOP</span><div class="star">🧸</div><strong>Ayiqcha</strong><div class="pprice">3 000 UZS</div><span class="ton">15 Stars</span></button>
-        <button class="pack" onclick="selectGift('🎁 Sovg\'a qutisi', 5000)"><div class="star">🎁</div><strong>Sovg'a qutisi</strong><div class="pprice">5 000 UZS</div><span class="ton">25 Stars</span></button>
-        <button class="pack" onclick="selectGift('🌹 Atirgul', 5000)"><div class="star">🌹</div><strong>Atirgul</strong><div class="pprice">5 000 UZS</div><span class="ton">25 Stars</span></button>
-        <button class="pack" onclick="selectGift('🎂 Tort', 10000)"><div class="star">🎂</div><strong>Tort</strong><div class="pprice">10 000 UZS</div><span class="ton">50 Stars</span></button>
-        <button class="pack" onclick="selectGift('💐 Gul tutami', 10000)"><div class="star">💐</div><strong>Gul tutami</strong><div class="pprice">10 000 UZS</div><span class="ton">50 Stars</span></button>
-        <button class="pack" onclick="selectGift('🚀 Raketa', 10000)"><div class="star">🚀</div><strong>Raketa</strong><div class="pprice">10 000 UZS</div><span class="ton">50 Stars</span></button>
-        <button class="pack" onclick="selectGift('🏆 Kubok', 20000)"><div class="star">🏆</div><strong>Kubok</strong><div class="pprice">20 000 UZS</div><span class="ton">100 Stars</span></button>
-        <button class="pack" onclick="selectGift('💍 Uzuk', 20000)"><div class="star">💍</div><strong>Uzuk</strong><div class="pprice">20 000 UZS</div><span class="ton">100 Stars</span></button>
-      </div>
-    </div>
-
-    <div id="shopPanePremiums" class="shop-tabpane">
-      <div class="section-title" style="margin-top:10px">TELEGRAM PREMIUM</div>
-      <div class="premium-list">
-        <div class="premium"><div class="icon">👑</div><div class="premium-info"><strong>3 oy Premium</strong><small>9.2 TON · 159 000 UZS</small></div><button onclick="selectPremium('3m')">159K</button></div>
-        <div class="premium"><div class="icon">👑</div><div class="premium-info"><strong>6 oy Premium</strong><small>12.3 TON · 212 000 UZS</small></div><button onclick="selectPremium('6m')">212K</button></div>
-        <div class="premium"><div class="icon">👑</div><div class="premium-info"><strong>1 yil Premium</strong><small>22.24 TON · 384 000 UZS</small></div><button onclick="selectPremium('1y')">384K</button></div>
-      </div>
-    </div>
-
-    <div class="section-title" style="margin-top:20px">BONUS PROMOKOD</div>
-    <div class="balance-card">
-      <div class="balance-top"><span>PROMO KODNI KIRITING</span><span>BONUS</span></div>
-      <div class="inputbox" style="margin: 10px 0; background: #121212;">
-        <input id="promoInput" placeholder="Promo kodni kiriting..." style="text-transform: uppercase;" maxlength="30">
-      </div>
-      <button class="balance-add" onclick="activatePromo()">Faollashtirish</button>
-      <button class="balance-add" style="margin-top: 8px; background: #222; color: #fff; border: 1px solid #ffffff18;" onclick="window.open('https://t.me/flx_org', '_blank')">📢 Kanalga o'tish</button>
-    </div>
-
-    <div class="notice">🔒 Stars va xaridlar mavjud balansdan amalga oshadi. So‘rov berilganda summa balansdan darhol yechiladi.</div>
-  </div>
-
-  <div id="recipientStep" class="stars-step">
-    <div class="step-card">
-      <button class="back" onclick="backShop()">←</button>
-      <div class="iconbox">⭐</div>
-      <div class="label">RECIPIENT</div>
-      <h2 id="recipientTitle">Kimga yuboriladi?</h2>
-      <p class="step-desc">Telegram username'ni aniq kiriting.</p>
-      <div class="selected">
-        <div class="icon">⭐</div>
-        <div><strong id="selectedItem">50 Stars</strong><small id="selectedPrice">10 000 UZS</small></div>
-      </div>
-      
-      <div id="giftOnlySection" style="display: none;">
-        <label class="label-input">YUBORISH REJIMI</label>
-        <div class="modes-grid">
-          <div id="modeAnon" class="mode-btn active" onclick="setSendMode('anonim')">👻 Anonim</div>
-          <div id="modeCEO" class="mode-btn" onclick="setSendMode('ceo')">👑 CEO nomidan</div>
-        </div>
-
-        <label class="label-input">IZOH YOZISH (Ixtiyoriy)</label>
-        <div class="inputbox" style="padding: 0 14px;">
-          <input id="giftComment" placeholder="Izoh yozib qoldiring..." maxlength="100" style="padding: 0; background: transparent; border: none; outline: none; color: #fff; width: 100%;">
-        </div>
-      </div>
-
-      <label class="label-input">QABUL QILUVCHI USERNAME</label>
-      <div class="inputbox"><span>@</span><input id="recipientInput" placeholder="username" maxlength="32"></div>
-
-      <div class="warning"><span>⚠️</span><div><strong>Diqqat</strong><p>So‘rov aynan shu username'ga yuboriladi. Username'ni yuborishdan oldin tekshiring.</p></div></div>
-      <button class="primary" onclick="confirmRecipient()">Sotib olishni davom ettirish →</button>
-    </div>
-  </div>
-
-  <div id="depositStep" class="stars-step">
-    <div class="step-card">
-      <button class="back" onclick="backShop()">←</button>
-      <div class="iconbox">💳</div>
-      <div class="label">BALANS</div>
-      <h2>Balansni to‘ldirish</h2>
-      <p class="step-desc">Summani kiriting, karta orqali to‘lang va chekni yuklang.</p>
-      <div class="amount-box"><small>SUMMA (UZS)</small><input id="depositAmount" class="amount-input" inputmode="numeric" type="number" min="1000" max="5000000" placeholder="50 000"></div>
-      <div class="card">
-        <div class="card-head"><span>KARTA RAqAMI</span><span class="copy" onclick="copyCard()">COPY</span></div>
-        <div class="card-number">5614 6814 2795 1664</div>
-        <div class="card-foot"><span>QABUL QILUVCHI</span><b>U.F</b></div>
-      </div>
-      <label class="upload">
-        <input id="depositReceipt" type="file" accept="image/jpeg,image/png,image/webp" onchange="loadDepositReceipt(event)">
-        <div id="depositUploadBox" class="upload-box"><div style="font-size:28px">📷</div><b>Chekni yuklash</b><small>JPG, PNG, WEBP · max 8MB</small></div>
-        <div id="depositPreview" class="preview"><img id="depositPreviewImg"><span>✓ Chek tayyor</span></div>
-      </label>
-      <button id="depositSubmit" class="primary" disabled onclick="submitDepositOrder()">TO‘LOVNI YUBORISH</button>
-    </div>
-  </div>
-
-  <div id="payStep" class="stars-step">
-    <div class="step-card">
-      <button class="back" onclick="backRecipient()">←</button>
-      <div class="iconbox">⭐</div>
-      <div class="label">SO‘ROV</div>
-      <h2>So‘rovni tasdiqlash</h2>
-      <p class="step-desc">Balansingizdan summa darhol yechiladi.</p>
-      <div class="payment-summary">
-        <div class="summary"><span>MAHSULOT</span><strong id="payItem">50 Stars</strong></div>
-        <div class="summary"><span>NARX</span><strong id="payPrice">10 000 UZS</strong></div>
-      </div>
-
-      <div class="selected" style="margin-top:15px;">
-        <div class="icon">🎯</div>
-        <div>
-          <strong id="payRecipient">@username</strong>
-          <small id="payModeDisplay" style="color: #4cd137; font-weight: bold; margin-top: 2px; display: none;">Rejim: Anonim</small>
-          <small id="payCommentDisplay" style="display: none;">Izoh: Yo'q</small>
-        </div>
-      </div>
-      <div class="notice">Balans yetarli bo‘lmasa so‘rov yaratilmaydi. So‘rov yaratilganda pul balansdan faqat bir marta yechiladi.</div>
-      <button id="buyBtn" class="primary" onclick="submitBalancePurchase()">SO‘ROV YUBORISH</button>
-    </div>
-  </div>
-
-  <div id="successStep" class="stars-step">
-    <div class="step-card success">
-      <div class="iconbox">✓</div>
-      <div class="label">QABUL QILINDI</div>
-      <h2>So‘rov yuborildi</h2>
-      <p class="step-desc">Administratorga so‘rov yuborildi. Sizga Telegram orqali yakuniy xabar keladi.</p>
-      <div class="selected">
-        <div class="icon">📦</div>
-        <div><strong id="successItem">50 Stars</strong><small id="successTarget">@username</small></div>
-      </div>
-      <button class="primary" onclick="backShop()">Shopga qaytish</button>
-    </div>
-  </div>
-</div>
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script>
-const firebaseConfig={apiKey:"AIzaSyAOOcwBcy6MX4UqZiuffwJrs7aT5IETuus",authDomain:"flxmininguz.firebaseapp.com",projectId:"flxmininguz",storageBucket:"flxmininguz.firebasestorage.app",messagingSenderId:"340017955407",appId:"1:340017955407:web:7d385b3f7f12d8f251e03a",measurementId:"G-NVX8K8Y5BJ"};
-firebase.initializeApp(firebaseConfig);
-const db=firebase.firestore();
-
-const BOT_TOKEN = "8727235785:AAEodW-Pfqo3082mrSa4fK73_wp8o-Q3sUg";
-const ADMIN_CHAT_ID = "8121415074";
-
-const tg=window.Telegram.WebApp;
-tg.ready();
-try{
-  tg.expand();
-  if (tg.requestFullscreen) {
-    tg.requestFullscreen();
-  }
-  if(tg.setHeaderColor) tg.setHeaderColor('#070707');
-  if(tg.setBackgroundColor) tg.setBackgroundColor('#070707');
-}catch(e){}
-
-const tgUser=tg.initDataUnsafe?.user||{};
-let currentUserName = tgUser.first_name ? tgUser.first_name : (tgUser.username ? '@' + tgUser.username : 'Foydalanuvchi');
-
-if(document.getElementById('welcomeSubtitle')) {
-  document.getElementById('welcomeSubtitle').textContent = `Xush kelibsiz, ${currentUserName}!`;
+body{
+  font-family:Manrope,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(700px 260px at 8% -2%,rgba(255,255,255,.9),transparent 62%),
+    radial-gradient(500px 240px at 100% 0%,rgba(212,220,236,.7),transparent 58%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+  background-attachment:fixed;
+  transition:background .35s,color .35s;
+  position:relative;
 }
-if(document.getElementById('heroTitle')) {
-  document.getElementById('heroTitle').textContent = `Salom, ${currentUserName}!`;
+body::before,body::after{
+  content:'';position:fixed;z-index:-1;border-radius:50%;filter:blur(55px);opacity:.9;pointer-events:none;
 }
-
-let coins=Number(localStorage.getItem('m_coins')||0),
-    energy=Number(localStorage.getItem('m_energy')||100),
-    maxEnergy=Number(localStorage.getItem('m_maxEnergy')||100),
-    tapPower=Number(localStorage.getItem('m_tapPower')||1),
-    multitapCost=Number(localStorage.getItem('m_multitapCost')||100),
-    energyCost=Number(localStorage.getItem('m_energyCost')||150);
-
-let selectedKind='stars',
-    selectedStars=0,
-    selectedPrice=0,
-    selectedGiftName='',
-    selectedPremiumKey='',
-    selectedRecipient='',
-    selectedReceiptFile=null,
-    giftComment='',
-    sendMode='anonim';
-
-function hideAll(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active-screen'))}
-function showScreen(id){
-  hideAll();
-  document.getElementById(id).classList.add('active-screen');
-  const appContainer = document.querySelector('.app-container');
-  if(appContainer) appContainer.scrollTo({top: 0, behavior: 'instant'});
+body::before{width:260px;height:260px;left:-90px;top:90px;background:rgba(255,255,255,.78)}
+body::after{width:300px;height:300px;right:-120px;top:40px;background:rgba(198,210,230,.65)}
+body[data-theme=dark]{
+  --bg:#0d0f14;
+  --bg2:#151823;
+  --ink:#f4f6fb;
+  --panel:rgba(26,29,39,.46);
+  --panel-strong:rgba(31,34,44,.64);
+  --edge:rgba(255,255,255,.12);
+  --edge-soft:rgba(255,255,255,.08);
+  --accent:#f5f7ff;
+  --accent-soft:rgba(255,255,255,.08);
+  --inverse:#0f1117;
+  --sub:#98a0b3;
+  --shadow:0 20px 50px rgba(0,0,0,.30);
+  --shadow-soft:0 12px 32px rgba(0,0,0,.22);
+  background:
+    radial-gradient(700px 300px at 5% -4%,rgba(93,111,145,.20),transparent 58%),
+    radial-gradient(540px 260px at 100% 0%,rgba(70,80,112,.18),transparent 56%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
 }
-function goHome(){showScreen('home')}
-function openPuzzle(){showScreen('puzzleScreen');startPuzzle()}
-function openXO(){showScreen('xoMenu')}
-function openMining(){showScreen('mineScreen');updateMiningUI()}
-
-function openStarsShop(){
-  showScreen('starsShop');
-  showStarStep('starsHome');
+.brand{font-family:Unbounded,Manrope,sans-serif;font-size:20px;letter-spacing:-1px;font-weight:700}
+.headtools{display:flex;gap:10px}
+header{margin-bottom:20px}
+.glass,dialog,.filters,.nav{
+  background:linear-gradient(180deg,var(--panel-strong),var(--panel));
+  border:1px solid var(--edge);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.45);
+  backdrop-filter:blur(24px) saturate(165%);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  color:var(--ink);
 }
-
-function showStarStep(id){
-  document.querySelectorAll('#starsShop .stars-step').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  const appContainer = document.querySelector('.app-container');
-  if(appContainer) appContainer.scrollTo({top: 0, behavior: 'instant'});
+.muted,label{color:var(--sub)}
+.round,.pill,input,select{
+  background:rgba(255,255,255,.38);
+  color:var(--ink);
+  border:1px solid var(--edge-soft);
+  backdrop-filter:blur(18px) saturate(155%);
+  -webkit-backdrop-filter:blur(18px) saturate(155%);
 }
-
-function switchShopSubtab(tabName){
-  document.getElementById('subtabBtnStars').classList.remove('active');
-  document.getElementById('subtabBtnGifts').classList.remove('active');
-  document.getElementById('subtabBtnPremiums').classList.remove('active');
-
-  document.getElementById('shopPaneStars').classList.remove('active');
-  document.getElementById('shopPaneGifts').classList.remove('active');
-  document.getElementById('shopPanePremiums').classList.remove('active');
-
-  if(tabName === 'stars'){
-    document.getElementById('subtabBtnStars').classList.add('active');
-    document.getElementById('shopPaneStars').classList.add('active');
-  } else if(tabName === 'gifts'){
-    document.getElementById('subtabBtnGifts').classList.add('active');
-    document.getElementById('shopPaneGifts').classList.add('active');
-  } else if(tabName === 'premiums'){
-    document.getElementById('subtabBtnPremiums').classList.add('active');
-    document.getElementById('shopPanePremiums').classList.add('active');
-  }
+body[data-theme=dark] .round,
+body[data-theme=dark] .pill,
+body[data-theme=dark] input,
+body[data-theme=dark] select{background:rgba(255,255,255,.04)}
+.filters{display:flex;gap:8px;overflow:auto;margin:14px 0 18px;padding:7px;border-radius:24px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .pill{flex:none;white-space:nowrap;font-weight:700;padding:12px 16px;font-size:12px;transition:all .24s ease}
+.filters .active{
+  background:var(--accent);
+  color:var(--inverse);
+  border-color:transparent;
+  box-shadow:0 10px 26px rgba(17,18,27,.14);
 }
-
-let balanceUnsubscribe = null;
-function listenBalance(){
-  let currentUser = window.Telegram?.WebApp?.initDataUnsafe?.user || tgUser || {};
-  if(!currentUser.id) {
-    currentUser.id = localStorage.getItem('test_user_id') || '123456789';
-  }
-  localStorage.setItem('test_user_id', currentUser.id);
-
-  if(balanceUnsubscribe) balanceUnsubscribe();
-
-  const userRef = db.collection('users').doc(String(currentUser.id));
-  balanceUnsubscribe = userRef.onSnapshot((doc) => {
-    if(doc.exists){
-      const data = doc.data();
-      const currentBal = Number(data.balance || 0);
-      document.getElementById('secureBalance').textContent = `${currentBal.toLocaleString('uz-UZ')} UZS`;
-    } else {
-      userRef.set({ balance: 0, username: currentUser.username || currentUser.first_name || 'user' }, { merge: true });
-      document.getElementById('secureBalance').textContent = '0 UZS';
-    }
-  }, (err) => {
-    console.error("Balance listen error:", err);
-  });
+.primary{
+  background:var(--accent);
+  color:var(--inverse);
+  border:1px solid transparent;
+  box-shadow:0 10px 28px rgba(17,18,27,.15);
 }
-
-listenBalance();
-
-async function initializePromosInDB() {
-  const defaultPromos = [
-    {code: "FLX-3K-7x9Q2m", amount: 3000},
-    {code: "FLX-3K-4p8W1k", amount: 3000},
-    {code: "FLX-3K-9z2R5t", amount: 3000},
-    {code: "FLX-3K-6m3Y8n", amount: 3000},
-    {code: "FLX-3K-1v5P7q", amount: 3000},
-    {code: "FLX-3K-8k4X2s", amount: 3000},
-    {code: "FLX-3K-2q9L6m", amount: 3000},
-    {code: "FLX-3K-5t1N3p", amount: 3000},
-    {code: "FLX-3K-3w8J9v", amount: 3000},
-    {code: "FLX-3K-7h2V4x", amount: 3000},
-    {code: "FLX-5K-8m2Q9p", amount: 5000},
-    {code: "FLX-5K-4x7T1k", amount: 5000},
-    {code: "FLX-5K-9v3W6s", amount: 5000},
-    {code: "FLX-5K-1p5Z8n", amount: 5000},
-    {code: "FLX-5K-6q2R4m", amount: 5000},
-    {code: "FLX-5K-3t9Y7v", amount: 5000},
-    {code: "FLX-10K-5m8Q2p", amount: 10000},
-    {code: "FLX-10K-9k3W7x", amount: 10000},
-    {code: "FLX-10K-2v6T4s", amount: 10000},
-    {code: "FLX-10K-7p1N9m", amount: 10000},
-    {code: "FLX-10K-4r8Y3k", amount: 10000},
-    {code: "FLX-20K-3q7M9v", amount: 20000},
-    {code: "FLX-20K-8x2W4p", amount: 20000},
-    {code: "FLX-20K-1t6R8s", amount: 20000},
-    {code: "FLX-20K-9p4Z1m", amount: 20000},
-    {code: "FLX-20K-5k7L2n", amount: 20000}
-  ];
-
-  for(let p of defaultPromos){
-    let ref = db.collection('promos').doc(p.code);
-    let doc = await ref.get();
-    if(!doc.exists){
-      await ref.set({ amount: p.amount, usedBy: [] });
-    }
-  }
+.primary:hover{transform:translateY(-1px)}
+.sectiontitle{font-size:23px;font-weight:800;letter-spacing:-.8px}
+.product{
+  cursor:pointer;
+  transition:transform .28s cubic-bezier(.22,.9,.22,1), box-shadow .28s ease, border-color .28s ease;
+  border:1px solid transparent;
 }
-initializePromosInDB();
-
-async function activatePromo(){
-  let codeInput = document.getElementById('promoInput');
-  let code = codeInput.value.trim().toUpperCase();
-  if(!code){
-    toast('Promokodni kiriting!');
-    return;
-  }
-
-  let currentUser = window.Telegram?.WebApp?.initDataUnsafe?.user || tgUser || {};
-  let currentUserId = currentUser.id ? String(currentUser.id) : localStorage.getItem('test_user_id');
-  if(!currentUserId) {
-    toast('Foydalanuvchi aniqlanmadi.');
-    return;
-  }
-
-  try {
-    let promoRef = db.collection('promos').doc(code);
-    let userRef = db.collection('users').doc(currentUserId);
-
-    await db.runTransaction(async (transaction) => {
-      let promoDoc = await transaction.get(promoRef);
-      if(!promoDoc.exists){
-        throw new Error("Bunday promokod mavjud emas!");
-      }
-      let promoData = promoDoc.data();
-      let usedBy = promoData.usedBy || [];
-
-      if(usedBy.includes(currentUserId)){
-        throw new Error("Siz bu promokodni allaqachon ishlatgansiz!");
-      }
-
-      let bonusAmount = Number(promoData.amount);
-      
-      let userDoc = await transaction.get(userRef);
-      let currentBalance = 0;
-      if(userDoc.exists){
-        currentBalance = Number(userDoc.data().balance || 0);
-      }
-
-      usedBy.push(currentUserId);
-      transaction.update(promoRef, { usedBy: usedBy });
-      transaction.set(userRef, { balance: currentBalance + bonusAmount, username: currentUser.username || currentUser.first_name || '' }, { merge: true });
-    });
-
-    toast('Tabriklaymiz! Promokod faollashdi 🎉');
-    codeInput.value = '';
-  } catch(err) {
-    toast(err.message || 'Xatolik yuz berdi.');
-  }
+.product:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(17,18,27,.11);border-color:var(--edge)}
+.product:active{transform:scale(.985)}
+.photo{position:relative;aspect-ratio:4/5;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(240,242,247,.8));border-radius:22px;overflow:hidden}
+body[data-theme=dark] .photo{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03))}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.22,.8,.22,1)}
+.product:hover .photo img{transform:scale(1.05)}
+.info{padding:12px 8px 8px}
+.info h3{font-size:15px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px}
+.price{font-weight:800;font-size:16px;letter-spacing:-.3px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.heart{position:absolute;right:9px;top:9px}
+.plus,.round{
+  transition:transform .2s ease, box-shadow .22s ease, background .22s ease;
 }
-
-function startDeposit(){
-  document.getElementById('depositAmount').value='';
-  selectedReceiptFile=null;
-  document.getElementById('depositSubmit').disabled=true;
-  document.getElementById('depositUploadBox').style.display='flex';
-  document.getElementById('depositPreview').style.display='none';
-  document.getElementById('depositReceipt').value='';
-  showStarStep('depositStep');
+.plus{
+  display:grid;place-items:center;background:rgba(255,255,255,.44);color:var(--ink);border:1px solid var(--edge-soft);width:38px;height:38px;border-radius:14px;box-shadow:var(--shadow-soft)
 }
-
-function normalizeUsername(v){
-  let s=String(v||'').trim();
-  if(!s)return '';
-  if(!s.startsWith('@'))s='@'+s;
-  const raw=s.slice(1);
-  return /^[A-Za-z0-9_]{5,32}$/.test(raw)?'@'+raw:'';
+body[data-theme=dark] .plus{background:rgba(255,255,255,.05)}
+.plus:hover,.round:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(17,18,27,.12)}
+.plus svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.nav{
+  position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  width:min(94%,540px);display:flex;justify-content:space-around;padding:10px;z-index:5;border-radius:24px
 }
+.nav button{background:transparent;display:grid;justify-items:center;gap:5px;font-size:10px;color:var(--sub);min-width:55px}
+.nav button.on{color:var(--ink);font-weight:800}
+.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6}
+.primary{padding:15px 20px;border-radius:18px;width:100%;margin-top:12px}
+.empty{text-align:center;padding:45px 15px;color:var(--sub)}
+.cartrow{display:flex;gap:13px;padding:12px;margin:10px 0;border-radius:22px}
+.cartrow img{width:84px;height:100px;object-fit:cover;border-radius:16px}
+.cartrow>div{flex:1}
+.summary{padding:20px;margin-top:18px;border-radius:24px}
+input,select{width:100%;padding:14px 15px;border-radius:16px;margin:5px 0 12px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.adminbox{padding:20px}
+dialog{border-radius:28px;padding:18px;width:min(90%,420px);max-height:90dvh;overflow:auto;animation:pop .4s cubic-bezier(.16,1,.3,1)}
+dialog::backdrop{animation:fade .25s ease;background:rgba(15,18,28,.38);backdrop-filter:blur(12px)}
+@keyframes pop{from{opacity:0;transform:translateY(35px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.themechoices{display:flex;gap:10px;margin:15px 0}.themechoices button{flex:1;padding:18px 10px;border-radius:18px;font-weight:800;border:1px solid var(--edge-soft)}
+.sizechoices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}.sizechoices button{padding:11px 16px;border-radius:14px}.sizechoices .active{background:var(--accent);color:var(--inverse);border-color:transparent}
 
-function setSendMode(mode){
-  sendMode = mode;
-  document.getElementById('modeAnon').classList.remove('active');
-  document.getElementById('modeCEO').classList.remove('active');
 
-  if(mode === 'anonim') document.getElementById('modeAnon').classList.add('active');
-  else if(mode === 'ceo') document.getElementById('modeCEO').classList.add('active');
+
+
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Reels */
+.reels-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:12px}.reels-switch{display:flex;gap:3px;padding:4px;border-radius:40px}.reels-switch button{background:transparent;padding:9px 17px;border-radius:30px;font-weight:750;font-size:12px;color:var(--sub)}.reels-switch .selected{background:var(--accent);color:var(--inverse)}
+.reels-feed{height:calc(100dvh - 190px);min-height:360px;max-height:820px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:30px;overscroll-behavior:contain}.reels-feed::-webkit-scrollbar{display:none}.reel{position:relative;overflow:hidden;isolation:isolate;height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:30px;background:radial-gradient(ellipse at 48% 42%,var(--glow),transparent 64%),linear-gradient(155deg,#25272b,#0c0d10 76%);color:#fff;border:1px solid #ffffff24;box-shadow:inset 0 1px 0 #ffffff30}.reel:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 65px,#ffffff05 66px 67px,transparent 68px 145px);mask-image:linear-gradient(#000,transparent 80%)}.reel:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07080bc9,transparent 35%,transparent 84%,#05060940)}
+.reel-stage{position:absolute;inset:12% 15% 23% 6%;display:grid;place-items:center;perspective:600px}.reel-orbit{position:absolute;width:85%;aspect-ratio:1;border:1px solid #ffffff25;border-radius:50%;transform:rotateX(40deg) rotateZ(-22deg);box-shadow:0 0 50px #ffffff0e,inset 0 0 40px #ffffff0a}.reel-orbit:after{content:'';position:absolute;inset:12%;border-radius:50%;border:1px solid #ffffff18}.reel-img{position:relative;max-width:92%;max-height:92%;width:78%;height:80%;object-fit:contain;filter:drop-shadow(0 24px 25px #0008);animation:reelFloat 6.5s ease-in-out infinite;will-change:transform;cursor:pointer}.reel:not(.visible) .reel-img{animation-play-state:paused}.reel-img:not(.cutout){border-radius:26px;object-fit:contain;width:78%;height:auto;max-height:85%}.reel-index{position:absolute;left:18px;top:18px;z-index:2;font-size:11px;letter-spacing:2px;font-weight:700;color:#ffffffb0}.reel-rank{position:absolute;right:18px;top:17px;z-index:2;padding:8px 13px;font-size:11px;font-weight:800;background:#ffffff17;border:1px solid #ffffff35;backdrop-filter:blur(18px);border-radius:20px}.reel-bottom{position:absolute;bottom:22px;left:20px;right:76px;z-index:3}.reel-bottom h2{font-size:clamp(20px,4.5vw,33px);letter-spacing:-1px;line-height:1.1;margin:0 0 10px;font-weight:800}.reel-price{font-size:20px;font-weight:800;letter-spacing:-.5px}.reel-delivery{font-size:12px;color:#ffffffaa;margin-top:6px}.reel-actions{position:absolute;right:13px;bottom:24px;display:grid;gap:15px;z-index:4}.reel-action{display:grid;justify-items:center;gap:5px;color:#fff;background:none;padding:0;font-size:11px;font-weight:700}.reel-action .orb{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#ffffff35,#ffffff12);border:1px solid #ffffff50;box-shadow:inset 0 1px 1px #ffffff50,0 5px 20px #0002;backdrop-filter:blur(18px);transition:transform .2s,background .2s}.reel-action svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.reel-action.liked .orb{color:#ff7797}.reel-action.liked svg{fill:currentColor}.reel-action:active .orb{transform:scale(.85)}.reel-action.liked .orb{animation:heartPop .3s ease}.reel-hint{font-size:11px;color:var(--sub);text-align:center;margin:9px 0 0}.comment-list{max-height:38vh;overflow-y:auto;margin:12px 0}.comment-item{padding:12px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}.comment-item strong{display:block;font-size:11px;color:var(--sub);margin-bottom:5px}.comment-form{display:flex;align-items:center;gap:8px}.comment-form input{margin:0;min-width:0}.comment-form button{width:45px;height:45px;flex:none;border-radius:16px;background:var(--accent);color:var(--inverse);font-size:19px}.nav button{min-width:0;flex:1}.nav button.on svg{filter:drop-shadow(0 2px 5px #7774)}
+@keyframes reelFloat{0%,100%{transform:translate(-4%,2%) scale(.97) rotate(-4deg)}50%{transform:translate(5%,-4%) scale(1.08) rotate(4deg)}}@keyframes heartPop{0%{transform:scale(.8)}60%{transform:scale(1.2)}100%{transform:scale(1)}}@media(min-width:650px){.reels-feed{width:min(100%,430px);height:min(75dvh,760px);margin:auto}.reels-head{max-width:430px;margin:0 auto 12px}}@media(prefers-reduced-motion:reduce){.reel-img,.reel-action.liked .orb{animation:none!important}}
+
+/* BENIX motion edition */
+:root{--spring:cubic-bezier(.18,.9,.25,1.32);--smooth:cubic-bezier(.22,.8,.2,1)}
+body{--bg:#e9e9e6;--bg2:#f9faf8;background:radial-gradient(ellipse at 10% 4%,#fff 0,transparent 48%),radial-gradient(ellipse at 100% 32%,#dfe4e6 0,transparent 55%),linear-gradient(150deg,#f4f3ee,#e9ebed);background-attachment:fixed}
+body[data-theme=dark]{--bg:#101113;--bg2:#202124;--panel:rgba(38,40,44,.48);--panel-strong:rgba(48,50,55,.57);--sub:#aeb1ba;background:radial-gradient(ellipse at 70% 0%,#303338,transparent 58%),#101113;background-attachment:fixed}
+main{max-width:850px;padding:20px 18px 112px}header{margin:0 0 22px;min-height:46px}.brand{font-size:21px;letter-spacing:-1.1px}.headtools .round{width:43px;height:43px;border-radius:50%}.headtools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.glass{border:1px solid var(--edge);box-shadow:inset 0 1px 1px #ffffff48,0 8px 30px #11111109;backdrop-filter:blur(28px) saturate(160%)}
+.filters{gap:3px;padding:5px;border-radius:100px;box-shadow:inset 0 1px 3px #ffffff40,0 4px 20px #00000008}.filters .pill{flex:1;border:0;background:transparent;padding:12px 11px;font-size:11px}.filters .active{background:var(--accent);box-shadow:0 4px 14px #0002}
+.product{border:1px solid var(--edge);border-radius:25px;animation:cardSpring .55s var(--smooth) both;animation-delay:calc(var(--i,0)*45ms);transition:transform .35s var(--spring),box-shadow .3s}.photo{border-radius:19px}.product:hover{transform:translateY(-3px) scale(1.012)}.product:active{transform:scale(.96)}.plus{border-radius:50%;width:38px;height:38px;background:var(--accent);color:var(--inverse);border:0}.heart{background:#ffffffa0;color:#18191b}.nav{width:min(calc(100% - 24px),500px);padding:5px;border-radius:36px;gap:3px;background:var(--panel-strong);backdrop-filter:blur(32px) saturate(180%);box-shadow:0 12px 45px #0002,inset 0 1px 1px #fff6}.nav button{position:relative;padding:9px 0 8px;border-radius:29px;gap:4px;transition:background .25s,transform .32s var(--spring);min-height:56px;font-size:10px;white-space:nowrap}.nav button.on{background:var(--accent-soft);font-weight:800}.nav button.on svg{animation:iconBounce .5s var(--spring)}.nav button:active,.primary:active,.pill:active,.round:active{transform:scale(.91)}.primary,.pill,.round,.plus{transition:transform .36s var(--spring),background .25s,box-shadow .25s}.primary{font-weight:750}.nav button svg{width:22px;height:22px}.sectiontitle{font-size:22px;letter-spacing:-.9px}
+.reels-head{max-width:450px;margin:0 auto 10px}.reels-switch{border-radius:40px;padding:4px;gap:3px}.reels-switch button{min-width:65px;padding:10px 16px;transition:transform .35s var(--spring),background .25s}.reels-switch .selected{box-shadow:0 4px 14px #0002}
+.reels-feed{height:calc(100dvh - 187px);min-height:300px;max-height:850px;border-radius:32px;scroll-behavior:smooth;box-shadow:0 20px 65px #17171717}.reel{--reelInk:#232326;--reelSub:#575963;--reelGlass:#ffffff65;--reelEdge:#ffffffaa;--tone:color-mix(in srgb,var(--glow) 22%,#e5e5df);background:radial-gradient(ellipse at 40% 33%,#ffffffdc 0,transparent 57%),linear-gradient(150deg,#f4f3ef,var(--tone) 55%,#c7c9cc);color:var(--reelInk);border:1px solid #fff7;box-shadow:inset 0 1px 2px #fff9;border-radius:32px}
+body[data-theme=dark] .reel{--reelInk:#fafafa;--reelSub:#e4e4e6bb;--reelGlass:#ffffff14;--reelEdge:#ffffff38;--tone:color-mix(in srgb,var(--glow) 27%,#24262b);background:radial-gradient(ellipse at 35% 35%,var(--tone),transparent 65%),linear-gradient(155deg,#34373b,#141517 84%);border-color:#ffffff20}
+.reel:before{inset:0;background:radial-gradient(ellipse at 50% 73%,#00000023 0,transparent 31%),linear-gradient(110deg,transparent 18%,#ffffff23 18.5%,transparent 49%);mask-image:none;z-index:-1}.reel:after{background:linear-gradient(0deg,#ffffff42,transparent 30%)}body[data-theme=dark] .reel:after{background:linear-gradient(0deg,#0506086b,transparent 34%)}
+.reel-stage{inset:12% 11% 25% 2%;perspective:900px}.reel-orbit{width:72%;height:85%;aspect-ratio:auto;transform:none;border:0;border-radius:44% 44% 12% 12%;background:linear-gradient(150deg,#ffffff50,#ffffff08);box-shadow:inset 0 1px 2px #fff6;opacity:.7}.reel-orbit:after{display:none}.reel-stage:after{content:'';position:absolute;z-index:0;bottom:0;left:26%;width:54%;height:7%;border-radius:50%;background:#1114;filter:blur(16px);animation:groundShadow 5.2s ease-in-out infinite}.reel-img{z-index:1;width:90%;height:93%;max-width:96%;max-height:96%;filter:drop-shadow(5px 22px 16px #0004);animation:studioMotion 5.2s ease-in-out infinite;will-change:transform}.reel-img:not(.cutout){width:83%;max-height:86%;border-radius:24px;filter:drop-shadow(0 16px 18px #0003)}.reel:not(.visible) .reel-img,.reel:not(.visible) .reel-stage:after{animation-play-state:paused}.reel.visible .reel-bottom{animation:captionIn .48s var(--smooth) both}.reel-index{left:20px;top:20px;color:var(--reelSub);letter-spacing:2px;font-size:10px}.reel-rank{color:var(--reelInk);background:var(--reelGlass);border-color:var(--reelEdge)}
+.reel-bottom{left:14px;bottom:14px;right:76px;padding:17px 15px;border:1px solid var(--reelEdge);border-radius:23px;background:var(--reelGlass);backdrop-filter:blur(22px) saturate(155%);box-shadow:inset 0 1px 1px #ffffff30,0 8px 32px #0000000e;cursor:pointer}.reel-bottom h2{font-size:clamp(19px,5vw,27px);margin:0 0 7px;line-height:1.15;letter-spacing:-.9px}.reel-price{font-size:18px}.reel-delivery{color:var(--reelSub);font-size:11px;margin-top:7px}.reel-actions{bottom:23px;right:12px;gap:17px}.reel-action{color:var(--reelInk);font-size:10px}.reel-action .orb{width:48px;height:48px;background:var(--reelGlass);border:1px solid var(--reelEdge);box-shadow:inset 0 1px 1px #fff6,0 6px 16px #0001;backdrop-filter:blur(20px) saturate(155%);transition:transform .42s var(--spring),background .25s}.reel-action:hover .orb{transform:scale(1.08)}.reel-action:active .orb{transform:scale(.79)}.reel-action.liked .orb{color:#e64368;animation:heartPop .52s var(--spring)}.reel-action svg{width:23px;height:23px}.reel-action:last-child .orb{background:var(--reelInk);color:var(--bg2);border-color:transparent}.reel-action.pulse .orb{animation:iconBounce .52s var(--spring)}.comment-item{background:var(--accent-soft);padding:12px 15px;margin:7px 0;border:0;border-radius:15px;animation:captionIn .25s var(--smooth)}
+dialog[open]{animation:dialogSpring .45s var(--spring) both}dialog::backdrop{backdrop-filter:blur(15px)}
+@keyframes studioMotion{0%,100%{transform:translate3d(-4%,1%,0) rotate(-3deg) scale(.98)}18%{transform:translate3d(0,-7%,0) rotate(-1deg) scale(1.055)}33%{transform:translate3d(3%,-2%,0) rotate(2deg) scale(1.015)}48%{transform:translate3d(5%,-5%,0) rotate(3deg) scale(1.045)}68%{transform:translate3d(1%,2%,0) rotate(1deg) scale(.99)}82%{transform:translate3d(-2%,-3%,0) rotate(-2deg) scale(1.02)}}
+@keyframes groundShadow{0%,100%{transform:scale(1);opacity:.65}18%,48%{transform:scale(.82);opacity:.4}68%{transform:scale(1.1);opacity:.72}}@keyframes iconBounce{0%{transform:scale(.78)}42%{transform:scale(1.2)}72%{transform:scale(.94)}100%{transform:scale(1)}}@keyframes cardSpring{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}@keyframes captionIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes dialogSpring{0%{opacity:0;transform:translateY(18px) scale(.94)}100%{opacity:1;transform:none}}
+@media(min-width:650px){.reels-feed{width:min(100%,450px);height:min(74dvh,800px);aspect-ratio:9/16;margin:auto}.reels-head{width:min(100%,450px)}}
+@media(max-width:380px){main{padding:14px 12px 100px}.filters .pill{padding:10px 7px;font-size:10px}.reel-bottom{padding:13px;right:72px}.reel-actions{right:10px}.reel-action .orb{width:43px;height:43px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+body[data-theme=dark] .reel-action:last-child .orb{color:#151618}body[data-theme=dark] .sizechoices .active{background:var(--accent);color:var(--inverse)}body[data-theme=dark] option{background:#202124;color:#fff}
+/* V8: viewport-safe reels, clean studio and elastic motion */
+:root{--nav-h:66px;--safe-bottom:env(safe-area-inset-bottom,0px)}
+body.reel-page{overflow:hidden;overscroll-behavior:none}
+body.reel-page main{height:100dvh;height:var(--app-height,100dvh);display:flex;flex-direction:column;padding:14px 16px calc(var(--nav-h) + 25px + var(--safe-bottom));max-width:850px;gap:0;overflow:hidden}
+body.reel-page header{flex:0 0 auto;min-height:44px;margin:0 0 14px}
+body.reel-page #view{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+body.reel-page .reels-head{flex:0 0 auto;width:min(100%,460px);max-width:none;margin:0;min-height:42px}
+body.reel-page .reels-feed{flex:1;min-height:0;height:auto;max-height:none;width:min(100%,460px);aspect-ratio:auto;margin:0;border-radius:28px;scroll-behavior:auto;box-shadow:0 12px 44px #0002}
+.nav{height:var(--nav-h);bottom:calc(10px + var(--safe-bottom));box-sizing:border-box}
+.reel{height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 52px;grid-template-rows:minmax(0,1fr) auto;gap:0 12px;padding:40px 16px 19px;border-radius:28px;--reelInk:#1f2025;--reelSub:#666a71;--reelGlass:#ffffff6b;--reelEdge:#ffffffb0;background:radial-gradient(ellipse at 48% 32%,#ffffffef,transparent 53%),radial-gradient(ellipse at 90% 70%,color-mix(in srgb,var(--glow) 19%,transparent),transparent 70%),linear-gradient(145deg,#f4f5f6,#dcdfe1 72%,#d2d6da);border:1px solid #fff9}
+body[data-theme=dark] .reel{--reelInk:#f7f7f8;--reelSub:#b8bec7;--reelGlass:#ffffff12;--reelEdge:#ffffff30;background:radial-gradient(ellipse at 48% 31%,#3a3e47 0,transparent 57%),radial-gradient(ellipse at 85% 70%,color-mix(in srgb,var(--glow) 15%,transparent),transparent 70%),linear-gradient(150deg,#272a30,#111317 85%);border:1px solid #fff2}
+.reel:before{background:radial-gradient(ellipse at 48% 67%,#00000017,transparent 45%);mask-image:none}.reel:after{display:none}.reel-orbit{display:none}.reel-index{left:18px;top:16px;font-size:9px;letter-spacing:1.8px;opacity:.8}.reel-rank{right:16px;top:12px}
+.reel-stage{position:relative;inset:auto;grid-column:1/-1;grid-row:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;padding:8px 12px 22px;overflow:visible;perspective:800px}.reel-stage:after{bottom:7%;left:27%;width:46%;height:5%;background:#0005;filter:blur(14px);animation:shadowV8 2.8s ease-in-out infinite}.reel-motion{width:100%;height:100%;min-height:0;display:grid;place-items:center;position:relative;z-index:1;animation:panV8 5.6s ease-in-out infinite;will-change:transform;pointer-events:none}.reel-img,.reel-img:not(.cutout){width:88%;height:90%;max-width:88%;max-height:90%;min-height:0;object-fit:contain;border-radius:0;filter:drop-shadow(0 13px 12px #0003);animation:bounceV8 2.8s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 62%;will-change:transform;pointer-events:auto;cursor:pointer}.reel-img:not(.cutout){border-radius:12px;object-fit:contain}.reel:not(.visible) .reel-motion,.reel:not(.visible) .reel-img,.reel:not(.visible) .reel-stage:after{animation-play-state:paused}
+.reel-bottom{position:relative;inset:auto;grid-row:2;grid-column:1;align-self:end;min-width:0;padding:0 0 1px;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;cursor:pointer;z-index:3}.reel-bottom h2{font-family:Manrope,sans-serif;font-size:clamp(16px,4.5vw,22px);line-height:1.25;letter-spacing:-.55px;font-weight:750;margin:0 0 5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.reel-price{font-size:clamp(19px,5vw,25px);font-weight:800;letter-spacing:-.7px;line-height:1.25;font-variant-numeric:tabular-nums}.reel-delivery{display:flex;align-items:center;gap:5px;color:var(--reelSub);font-size:11px;line-height:1.35;margin:7px 0 0}.reel-delivery svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.reel-actions{position:relative;inset:auto;grid-row:2;grid-column:2;align-self:end;gap:10px;display:grid;z-index:4}.reel-action{gap:3px;min-width:0;line-height:1.2;font-size:10px}.reel-action .orb{width:43px;height:43px;border-radius:50%;box-shadow:inset 0 1px 1px #fff5,0 4px 12px #0001}.reel-action svg{width:21px;height:21px}.reel-action:last-child .orb{background:var(--reelInk);color:#fff}body[data-theme=dark] .reel-action:last-child .orb{color:#141518}.reel-action.pulse .orb{animation:tapBounceV8 .46s both}.reel-action.liked .orb{color:#e74f70}.reel-action.liked svg{fill:currentColor}.reel.visible .reel-bottom{animation:captionIn .45s var(--smooth) both}.reel-action:last-child span:last-child{white-space:nowrap}
+@keyframes panV8{0%,100%{transform:translate3d(-4%,0,0) rotate(-3deg)}50%{transform:translate3d(4%,0,0) rotate(3deg)}}
+@keyframes bounceV8{0%,100%{transform:translate3d(0,3%,0) scale(1.025,.975)}12%{transform:translate3d(0,-7%,0) scale(.99,1.035)}30%{transform:translate3d(0,-12%,0) scale(1.035,1.035)}50%{transform:translate3d(0,-3%,0) scale(1.005,1.01)}65%{transform:translate3d(0,3%,0) scale(1.035,.965)}79%{transform:translate3d(0,-3%,0) scale(.99,1.025)}}
+@keyframes shadowV8{0%,100%,65%{transform:scale(1.12);opacity:.65}30%{transform:scale(.75);opacity:.27}79%{transform:scale(.94);opacity:.5}}
+@keyframes tapBounceV8{0%{transform:scale(.76)}40%{transform:scale(1.17)}75%{transform:scale(.96)}100%{transform:scale(1)}}
+@media(max-width:380px){body.reel-page main{padding-left:12px;padding-right:12px}.reel{padding:34px 13px 14px;grid-template-columns:minmax(0,1fr) 46px;gap:0 8px}.reel-action .orb{width:40px;height:40px}.reel-actions{gap:8px}.reel-stage{padding:0 6px 15px}.reel-bottom h2{font-size:17px}.reel-price{font-size:21px}}
+@media(max-height:580px){body.reel-page header{margin-bottom:4px}body.reel-page #view{gap:4px}.reel{padding-top:24px;padding-bottom:10px}.reel-actions{gap:3px}.reel-action .orb{width:32px;height:32px}.reel-action svg{width:17px;height:17px}.reel-stage{padding:0}.reel-index{top:9px}}
+@media(prefers-reduced-motion:reduce){.reel-motion,.reel-img,.reel-stage:after{animation:none!important}}
+
+.skeleton{padding:8px;min-height:220px;overflow:hidden;position:relative}.skeleton div{aspect-ratio:4/5;border-radius:18px;background:var(--accent-soft)}.skeleton i{display:block;height:10px;width:65%;margin:12px 7px;background:var(--accent-soft);border-radius:10px}.skeleton i:last-child{width:40%}.skeleton:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,#ffffff26 48%,transparent 76%);transform:translateX(-100%);animation:benixShimmer 1.6s infinite}.loading-dot{width:18px;height:18px;border:2px solid var(--edge);border-top-color:currentColor;border-radius:50%;animation:benixSpin .8s linear infinite}@keyframes benixShimmer{to{transform:translateX(100%)}}@keyframes benixSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.skeleton:after,.loading-dot{animation:none}}
+</style></head><body><main><header><div><div class="brand">BENIX SHOP</div></div><div class="headtools"><button class="round" onclick="settings()" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg></button><button class="round" onclick="show('admin')" aria-label="Admin"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></button></div></header><div id="view"></div></main><nav class="nav glass" id="nav"></nav><dialog id="detail"></dialog><script src="/config.js"></script><script src="https://telegram.org/js/telegram-web-app.js"></script><script>
+const nativeFetch=window.fetch.bind(window);const apiBase=(window.BENIX_API_BASE||'').replace(/\/$/,'');
+let visitor=localStorage.getItem('benix_visitor');if(!visitor){visitor=crypto.randomUUID();localStorage.setItem('benix_visitor',visitor)}
+window.fetch=async (url,opt={})=>{if(typeof url!=='string'||!url.startsWith('/api/'))return nativeFetch(url,opt);const method=opt.method||'GET';const max=method==='GET'?3:1;let last;for(let i=0;i<max;i++){try{const r=await nativeFetch(apiBase+url,{...opt,headers:{...opt.headers,'X-Visitor':visitor},signal:AbortSignal.timeout(80000)});if(r.headers.get('content-type')?.includes('application/json')&&r.status<500)return r;throw Error('Connection unavailable')}catch(e){last=e;if(i+1<max)await new Promise(r=>setTimeout(r,1800*(i+1)))}}throw last};
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();if(!tg&&/tgWebAppData|tgWebAppVersion/.test(location.hash)){const sdk=document.createElement('script');sdk.src='https://telegram.org/js/telegram-web-app.js';sdk.onload=()=>{window.Telegram?.WebApp?.ready();window.Telegram?.WebApp?.expand()};document.head.appendChild(sdk)}let products=[],admin='flx_ai',page='home',category='Barchasi',search='',cart=JSON.parse(localStorage.getItem('cart')||'{}'),likes=JSON.parse(localStorage.getItem('likes')||'[]'),session='';const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>Number(n).toLocaleString('uz-UZ')+' so‘m';const icons={home:'<path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-8h6v8"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',cart:'<path d="M4 8h16l-1 13H5zM8 9V6a4 4 0 0 1 8 0v3"/>',likes:'<path d="M12 21 3.5 12C-2 5 7 0 12 7c5-7 14-2 8.5 5z"/>'};function buzz(type='light'){const app=window.Telegram?.WebApp;try{if(app?.initData&&app.HapticFeedback){app.HapticFeedback.impactOccurred(type);return}}catch{}try{navigator.vibrate?.(type==='medium'?24:12)}catch{}}function persist(){localStorage.setItem('cart',JSON.stringify(cart));localStorage.setItem('likes',JSON.stringify(likes))}function show(p){page=p;buzz();render()}async function toggle(id){await changeLike(id);render()}function add(id,size=''){let key=id+'|'+encodeURIComponent(size).replace(/'/g,'%27');cart[key]=(cart[key]||0)+1;persist();buzz();render()}function qty(key,d){cart[key]=(cart[key]||0)+d;if(cart[key]<=0)delete cart[key];persist();buzz();render()}function cards(arr){return arr.length?`<div class="grid">${arr.map((p,i)=>`<article style="--i:${Math.min(i,9)}" class="product glass" onclick="openProduct('${p.id}')"><div class="photo"><img loading="lazy" src="${esc(p.image)}"><button class="round heart" onclick="event.stopPropagation();toggle('${p.id}')">${likes.includes(p.id)?'♥':'♡'}</button></div><div class="info"><h3>${esc(p.name)}</h3><div class="muted">${esc(p.days)} kunda yetkaziladi</div><div class="line" style="margin-top:9px"><span class="price">${money(p.price)}</span><button class="plus" aria-label="Open"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>`).join('')}</div>`:'<div class="empty glass">Hozircha mahsulot yo‘q.</div>'}function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('detail').innerHTML=`<img style="width:100%;max-height:42vh;object-fit:cover;border-radius:20px" src="${esc(p.image)}"><h2>${esc(p.name)}</h2><p>${money(p.price)} · ${esc(p.days)} kun</p>${p.sizes?`<label>O‘lcham</label><input type="hidden" id="size" value="${esc(p.sizes.split(',')[0].trim())}"><div class="sizechoices">${p.sizes.split(',').map((s,i)=>`<button class="pill ${i===0?'active':''}" onclick="pickSize(this)">${esc(s.trim())}</button>`).join('')}</div>`:''}<button class="primary" onclick="add('${id}',document.getElementById('size')?.value||'');document.getElementById('detail').close()">Savatga qo‘shish</button><button class="primary" style="background:var(--panel);color:var(--ink)" onclick="document.getElementById('detail').close()">Yopish</button>`;$('detail').showModal()}function rows(){return Object.entries(cart).map(([key,n])=>({key,n,p:products.find(p=>p.id===key.split('|')[0]),size:decodeURIComponent(key.split('|')[1]||'')})).filter(x=>x.p)}function checkout(){const rr=rows();if(!rr.length)return;buzz('medium');const ru=lang==='ru',total=rr.reduce((sum,x)=>sum+x.n*x.p.price,0);const msg=[ru?'Здравствуйте! Хочу оформить заказ через BENIX SHOP.':'Assalomu alaykum! BENIX SHOP orqali buyurtma bermoqchiman.','',...rr.map((x,i)=>`${i+1}. ${x.p.name}\n${x.size?(ru?'Размер: ':'O‘lcham: ')+x.size+' · ':''}${ru?'Кол-во: ':'Soni: '}${x.n}\n${ru?'Стоимость: ':'Narxi: '}${money(x.p.price*x.n)}\n${ru?'Доставка: ':'Yetkazish: '}${x.p.days} ${ru?'дн.':'kun'}`),'',`${ru?'Итого':'Jami'}: ${money(total)}`,'',ru?'Подскажите, пожалуйста, как подтвердить заказ?':'Buyurtmani tasdiqlash bo‘yicha ma’lumot bersangiz. Rahmat!'].join('\n');const url='https://t.me/flx_ai?text='+encodeURIComponent(msg);const app=window.Telegram?.WebApp;if(app?.initData&&app.openTelegramLink){app.openTelegramLink(url)}else{window.open(url,'_blank','noopener,noreferrer')}}function render(){ $('nav').innerHTML=Object.entries({home:'Asosiy',search:'Qidiruv',reels:'Reels',likes:'Saralangan',cart:'Savat'}).map(([k,v])=>`<button class="${page===k?'on':''}" onclick="show('${k}')"><svg viewBox="0 0 24 24">${icons[k]}</svg>${v}${k==='cart'&&rows().length?' ('+rows().reduce((s,x)=>s+x.n,0)+')':''}</button>`).join('');if(page==='admin')return renderAdmin();if(page==='cart'){const rr=rows();$('view').innerHTML=`<h2 class="sectiontitle">Mening savatim</h2>${rr.length?rr.map(x=>`<div class="cartrow glass"><img src="${esc(x.p.image)}"><div><div class="line"><strong>${esc(x.p.name)}</strong><button class="round" onclick="qty('${esc(x.key)}',-${x.n})">×</button></div><p class="muted">${esc(x.size)} · ${esc(x.p.days)} kun</p><div class="line"><b>${money(x.p.price*x.n)}</b><span><button class="pill" onclick="qty('${esc(x.key)}',-1)">−</button> ${x.n} <button class="pill" onclick="qty('${esc(x.key)}',1)">+</button></span></div></div></div>`).join('')+`<div class="summary glass"><div class="line"><span>Jami</span><strong>${money(rr.reduce((s,x)=>s+x.n*x.p.price,0))}</strong></div><button class="primary" onclick="checkout()">Zakaz qilish ↗</button></div>`:'<div class="empty glass">Savatingiz bo‘sh</div>'}`;return}if(page==='likes'){$('view').innerHTML='<h2 class="sectiontitle">Saralangan</h2>'+cards(products.filter(p=>likes.includes(p.id)));return}if(page==='search'){$('view').innerHTML=`<input placeholder="Kiyim qidirish…" id="search" value="${esc(search)}"><div id="results">${cards(products.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())))}</div>`;$('search').oninput=e=>{search=e.target.value;$('results').innerHTML=cards(products.filter(p=>p.name.toLowerCase().includes(search.toLowerCase())))};return}$('view').innerHTML=`<div class="line"><span class="sectiontitle">Kolleksiya</span><span class="muted">${products.length} mahsulot</span></div><div class="filters">${['Barchasi','Ayollar','Erkaklar','Aksessuar'].map(c=>`<button class="pill ${category===c?'active':''}" onclick="category='${c}';render()">${c}</button>`).join('')}</div>${cards(products.filter(p=>category==='Barchasi'||p.category===category))}`}
+function renderAdmin(){$('view').innerHTML=session?`<div class="adminbox glass"><h2>Yangi mahsulot</h2><form id="productForm"><label>Kiyim rasmi</label><input type="file" id="image" accept="image/jpeg,image/png,image/webp" required><label>Nomi</label><input name="name" required><label>Narxi (so‘m)</label><input name="price" type="number" min="1" required><label>Yetkazish muddati (kun)</label><input name="days" placeholder="7–14" required><label>Kategoriya</label><select name="category"><option value="Ayollar">Ayollar</option><option value="Erkaklar">Erkaklar</option><option value="Aksessuar">Aksessuar</option></select><label>O‘lchamlar (vergul bilan)</label><input name="sizes" placeholder="S, M, L, XL"><button class="primary">Post qilish</button></form></div><h2>Mahsulotlar</h2>${products.map(p=>`<div class="cartrow glass"><img src="${esc(p.image)}"><div><b>${esc(p.name)}</b><p>${money(p.price)}</p><button class="pill" onclick="removeProduct('${p.id}')">O‘chirish</button></div></div>`).join('')}`:`<div class="adminbox glass"><h2>Admin panel</h2><form id="login"><input type="password" id="password" placeholder="Parol" autocomplete="current-password" required><button class="primary">Kirish</button></form></div>`;if(!session){$('login').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});const d=await r.json();if(!r.ok)return alert(d.error);session=d.token;render()}catch{alert(tr('Ulanishda xatolik','Ошибка соединения'))}};return}$('productForm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;try{const data=Object.fromEntries(new FormData(f));data.image=await compress($('image').files[0]);const r=await fetch('/api/products',{method:'POST',headers:{'Content-Type':'application/json',Authorization:session},body:JSON.stringify(data)});if(!r.ok)throw Error('Saqlanmadi');await load();buzz()}catch(e){alert(e.message)}finally{b.disabled=false}}}function compress(file){return new Promise((resolve,reject)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(file.type==='image/png'||file.type==='image/webp'?c.toDataURL('image/webp',.9):c.toDataURL('image/jpeg',.88))};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Rasm ochilmadi'))};img.src=url})}async function removeProduct(id){if(!confirm('Mahsulot o‘chirilsinmi?'))return;try{const r=await fetch('/api/products/'+id,{method:'DELETE',headers:{Authorization:session}});if(!r.ok)throw Error();await load()}catch{alert(tr('O‘chirilmadi','Не удалось удалить'))}}async function load(){try{const r=await fetch('/api/products');if(!r.ok)throw Error('Unavailable');const d=await r.json();products=d.products;likes=d.likes;sharedCounts=d.counts;reelComments=d.comments;try{localStorage.setItem('benix_catalog_cache',JSON.stringify(d))}catch{};render();}catch{if(!products.length){$('view').innerHTML=`<div class="empty glass">${tr('Ulanib bo‘lmadi','Нет соединения')}<button class="primary" onclick="boot()">${tr('Qayta urinish','Повторить')}</button></div>`}else if(page==='home')render();}}
+let lang=localStorage.getItem('benix_lang')||'uz';document.body.dataset.theme=localStorage.getItem('benix_theme')==='dark'?'dark':'light';const dict={'Moda tanlovi':'Выбор моды','Sizga mos minimal va premium tanlovlar':'Минимальные и премиальные товары для вас','Kolleksiya':'Коллекция','Barchasi':'Все','Ayollar':'Женщинам','Erkaklar':'Мужчинам','Aksessuar':'Аксессуары','Asosiy':'Главная','Qidiruv':'Поиск','Savat':'Корзина','Saralangan':'Избранное','Mening savatim':'Моя корзина','Savatingiz bo‘sh':'Корзина пуста','Jami':'Итого','Zakaz qilish':'Заказать','Buyurtma Telegram orqali adminga yuboriladi.':'Заказ отправляется администратору в Telegram.','Parol':'Пароль','Kiyim qidirish…':'Поиск одежды…','Hozircha mahsulot yo‘q.':'Пока нет товаров.','kunda yetkaziladi':'доставка, дней','mahsulot':'товаров','so‘m':'сум','kun':'дн.','O‘lcham':'Размер','Savatga qo‘shish':'В корзину','Yopish':'Закрыть','Admin panel':'Панель администратора','Kirish':'Войти','Yangi mahsulot':'Новый товар','Kiyim rasmi':'Фото одежды','Nomi':'Название','Narxi (so‘m)':'Цена (сум)','Yetkazish muddati (kun)':'Срок доставки (дни)','Kategoriya':'Категория','O‘lchamlar (vergul bilan)':'Размеры через запятую','Post qilish':'Опубликовать','Mahsulotlar':'Товары','O‘chirish':'Удалить'};function translate(root){if(lang!=='ru')return;let w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){let v=n.nodeValue;for(const k of Object.keys(dict).sort((a,b)=>b.length-a.length))v=v.split(k).join(dict[k]);n.nodeValue=v}root.querySelectorAll('[placeholder]').forEach(e=>{if(dict[e.placeholder])e.placeholder=dict[e.placeholder]})}const originalRender=render;render=function(){originalRender();translate($('view'));translate($('nav'))};const originalOpen=openProduct;openProduct=function(id){originalOpen(id);translate($('detail'))};function pickSize(el){$('size').value=el.textContent;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===el));buzz()}function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('benix_theme',t);buzz()}function setLang(l){lang=l;localStorage.setItem('benix_lang',l);render();settings()}function settings(){const d=$('detail');d.innerHTML=`<h2>${lang==='ru'?'Настройки':'Sozlamalar'}</h2><div class="muted">${lang==='ru'?'Оформление':'Dizayn'}</div><div class="themechoices"><button style="background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(244,246,250,.9));color:#17181d" onclick="setTheme('light')">Light</button><button style="background:linear-gradient(180deg,rgba(24,27,35,.95),rgba(16,18,25,.92));color:white" onclick="setTheme('dark')">Dark</button></div><div class="muted">${lang==='ru'?'Язык':'Til'}</div><div class="themechoices"><button class="pill" onclick="setLang('uz')">UZ</button><button class="pill" onclick="setLang('ru')">RU</button></div><button class="primary" onclick="$('detail').close()">${lang==='ru'?'Закрыть':'Yopish'}</button>`;if(!d.open)d.showModal()}$('detail').addEventListener('click',e=>{if(e.target!==$('detail'))return;const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()});
+
+const reelCutouts={};
+icons.reels='<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 9h18M8 3l4 6m2-6 4 6M10 13l5 3-5 3z"/>';
+const commentIcon='<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-4A8.5 8.5 0 1 1 21 11.5z"/>';
+let reelMode='all', reelObserver, reelComments=JSON.parse(localStorage.getItem('benix_reel_comments')||'{}');
+const tr=(uz,ru)=>lang==='ru'?ru:uz;
+let sharedCounts={};const reelLikeCount=id=>sharedCounts[id]||0;
+const reelGlow=['#8e3b3d','#366b58','#866343','#747c40','#964c7c','#456d96'];
+function drawReels(){
+ let list=[...products]; if(reelMode==='top')list.sort((a,b)=>reelLikeCount(b.id)-reelLikeCount(a.id));
+ $('view').innerHTML=`<div class="reels-head"><span class="sectiontitle">Reels</span><div class="reels-switch glass"><button class="${reelMode==='all'?'selected':''}" onclick="switchReels('all')">${tr('Barchasi','Все')}</button><button class="${reelMode==='top'?'selected':''}" onclick="switchReels('top')">TOP</button></div></div>${list.length?`<div class="reels-feed" id="reelsFeed">${list.map((p,i)=>{const id=esc(p.id),cut=reelCutouts[p.id]||p.image, transparent=!!reelCutouts[p.id]||(p.image.startsWith('data:image/png')||p.image.startsWith('data:image/webp'));return `<article class="reel" data-id="${id}" style="--glow:${reelGlow[(Math.max(0,products.indexOf(p)))%reelGlow.length]}"><div class="reel-index">BENIX / ${String(i+1).padStart(2,'0')}</div>${reelMode==='top'?`<div class="reel-rank">#${i+1}</div>`:''}<div class="reel-stage"><div class="reel-motion"><img class="reel-img ${transparent?'cutout':''}" src="${esc(cut)}" alt="${esc(p.name)}" onclick="openProduct('${id}')"></div></div><div class="reel-bottom" onclick="openProduct('${id}')"><h2>${esc(p.name)}</h2><div class="reel-price">${money(p.price)}</div><div class="reel-delivery"><svg viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 4v4h-7M7 18v2m10-2v2"/></svg>${esc(p.days)} ${tr('kunda yetkaziladi','дней · доставка')}</div></div><div class="reel-actions"><button aria-label="Like" class="reel-action ${likes.includes(p.id)?'liked':''}" onclick="reelLike('${id}')"><span class="orb"><svg viewBox="0 0 24 24">${icons.likes}</svg></span><span class="reel-like-count">${reelLikeCount(p.id)}</span></button><button class="reel-action" aria-label="${tr('Izoh','Комментарии')}" onclick="openComments('${id}')"><span class="orb"><svg viewBox="0 0 24 24">${commentIcon}</svg></span><span class="reel-comment-count">${(reelComments[p.id]||[]).length}</span></button><button class="reel-action" aria-label="${tr('Savatga qo‘shish','В корзину')}" onclick="openProduct('${id}')"><span class="orb"><svg viewBox="0 0 24 24">${icons.cart}</svg></span><span>${tr('Savat','Корзина')}</span></button></div></article>`}).join('')}</div>`:`<div class="empty glass">${tr('Mahsulotlar yo‘q','Нет товаров')}</div>`}`;
+ reelObserver?.disconnect();const f=$('reelsFeed');if(f){f.querySelector('.reel')?.classList.add('visible');if('IntersectionObserver' in window){reelObserver=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('visible',e.isIntersecting)),{root:f,threshold:.35});f.querySelectorAll('.reel').forEach(e=>reelObserver.observe(e))}else f.querySelectorAll('.reel').forEach(e=>e.classList.add('visible'))}
 }
+function switchReels(m){reelMode=m;buzz();drawReels()}
+async function changeLike(id,force=false){if(force&&likes.includes(id))return;try{const r=await fetch('/api/likes/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({liked:!likes.includes(id)})});if(!r.ok)throw Error();const d=await r.json();likes=d.likes;sharedCounts=d.counts;persist();buzz()}catch{alert(tr('Qayta urinib ko‘ring','Попробуйте снова'))}}async function reelLike(id,force=false){await changeLike(id,force);document.querySelectorAll('.reel').forEach(e=>{if(e.dataset.id!==id)return;e.querySelector('.reel-action').classList.toggle('liked',likes.includes(id));e.querySelector('.reel-like-count').textContent=reelLikeCount(id)})}
+function openComments(id){const d=$('detail'),p=products.find(x=>x.id===id);if(!p)return;d.innerHTML=`<div class="line"><h2>${tr('Izohlar','Комментарии')}</h2><button class="round" onclick="$('detail').close()" aria-label="${tr('Yopish','Закрыть')}">×</button></div><div class="muted">${esc(p.name)}</div><div class="comment-list" id="commentList"></div><form class="comment-form" id="commentForm"><input id="commentText" maxlength="300" placeholder="${tr('Izoh yozing…','Напишите комментарий…')}" required><button aria-label="${tr('Yuborish','Отправить')}">↑</button></form>`;function refresh(){const arr=reelComments[id]||[];$('commentList').innerHTML=arr.length?arr.map(c=>`<div class="comment-item"><strong>${esc(c.author)}</strong>${esc(c.text)}</div>`).join(''):`<div class="empty">${tr('Hozircha izoh yo‘q','Пока нет комментариев')}</div>`;document.querySelectorAll('.reel').forEach(e=>{if(e.dataset.id===id)e.querySelector('.reel-comment-count').textContent=arr.length})}refresh();$('commentForm').onsubmit=async e=>{e.preventDefault();let t=$('commentText').value.trim();if(!t)return;try{const r=await fetch('/api/comments/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});if(!r.ok)throw Error();reelComments[id]=(await r.json()).comments}catch{alert(tr('Qayta urinib ko‘ring','Попробуйте снова'));return}$('commentText').value='';refresh();$('commentList').scrollTop=$('commentList').scrollHeight;buzz()};if(!d.open)d.showModal()}
+const beforeReelsRender=render;render=function(){document.body.classList.toggle('reel-page',page==='reels');const prev=$('reelsFeed')?.scrollTop||0;beforeReelsRender();if(page==='reels'){drawReels();if($('reelsFeed'))$('reelsFeed').scrollTop=prev}else reelObserver?.disconnect()};
 
-function selectStarsPack(stars,price){
-  selectedKind='stars';selectedStars=stars;selectedPrice=price;selectedGiftName='';selectedPremiumKey='';selectedRecipient='';
-  document.getElementById('giftOnlySection').style.display='none';
-  document.getElementById('selectedItem').textContent=`${stars} Stars`;
-  document.getElementById('selectedPrice').textContent=`${price.toLocaleString('uz-UZ')} UZS`;
-  document.getElementById('recipientTitle').textContent='Stars kimga yuboriladi?';
-  document.getElementById('recipientInput').value='';
-  showStarStep('recipientStep');
-}
-
-function selectGift(giftName, price) {
-  selectedKind='gift';selectedGiftName=giftName;selectedStars=0;selectedPrice=price;selectedPremiumKey='';selectedRecipient='';
-  setSendMode('anonim');
-  document.getElementById('giftOnlySection').style.display='block';
-  document.getElementById('selectedItem').textContent=giftName;
-  document.getElementById('selectedPrice').textContent=`${price.toLocaleString('uz-UZ')} UZS`;
-  document.getElementById('recipientTitle').textContent='Sovg\'a kimga yuboriladi?';
-  document.getElementById('recipientInput').value='';
-  document.getElementById('giftComment').value='';
-  showStarStep('recipientStep');
-}
-
-function selectPremium(key){
-  const m={"3m":['3 oy Premium',159000],"6m":['6 oy Premium',212000],"1y":['1 yil Premium',384000]}[key];
-  selectedKind='premium';selectedPremiumKey=key;selectedStars=0;selectedPrice=m[1];selectedGiftName='';selectedRecipient='';
-  document.getElementById('giftOnlySection').style.display='none';
-  document.getElementById('selectedItem').textContent=m[0];
-  document.getElementById('selectedPrice').textContent=`${m[1].toLocaleString('uz-UZ')} UZS`;
-  document.getElementById('recipientTitle').textContent='Premium kimga yuboriladi?';
-  document.getElementById('recipientInput').value='';
-  showStarStep('recipientStep');
-}
-
-function confirmRecipient(){
-  const u=normalizeUsername(document.getElementById('recipientInput').value);
-  if(!u){toast('Username noto‘g‘ri yoki kiritilmagan.');return}
-  selectedRecipient=u;
-  
-  if(selectedKind === 'gift'){
-    giftComment = document.getElementById('giftComment').value.trim();
-  } else {
-    giftComment = '';
-  }
-  
-  let itemName = selectedKind==='stars'?`${selectedStars} Stars`:
-               selectedKind==='gift'?selectedGiftName:
-               {"3m":'3 oy Premium',"6m":'6 oy Premium',"1y":'1 yil Premium'}[selectedPremiumKey];
-
-  document.getElementById('payItem').textContent=itemName;
-  document.getElementById('payPrice').textContent=`${selectedPrice.toLocaleString('uz-UZ')} UZS`;
-  document.getElementById('payRecipient').textContent=u;
-
-  const modeDisp = document.getElementById('payModeDisplay');
-  const commDisp = document.getElementById('payCommentDisplay');
-
-  if(selectedKind === 'gift'){
-    let modeText = sendMode === 'anonim' ? '👻 Anonim tarzda' : '👑 CEO nomidan';
-    modeDisp.textContent = `Rejim: ${modeText}`;
-    modeDisp.style.display = 'block';
-    
-    commDisp.textContent = giftComment ? `Izoh: ${giftComment}` : "Izoh: Yo'q";
-    commDisp.style.display = 'block';
-  } else {
-    modeDisp.style.display = 'none';
-    commDisp.style.display = 'none';
-  }
-
-  showStarStep('payStep');
-}
-
-function backShop(){showStarStep('starsHome');}
-function backRecipient(){showStarStep('recipientStep')}
-
-function copyCard(){
-  navigator.clipboard?.writeText('5614681427951664').then(()=>toast('Karta raqami nusxalandi.')).catch(()=>toast('5614 6814 2795 1664'))
-}
-
-function loadDepositReceipt(e){
-  const file=e.target.files?.[0];
-  if(!file)return;
-  if(!file.type.startsWith('image/')){toast('Faqat rasm yuklang.');e.target.value='';return}
-  if(file.size>10*1024*1024){toast('Rasm 10MB dan oshmasin.');e.target.value='';return}
-  selectedReceiptFile=file;
-  const rd=new FileReader();
-  rd.onload=()=>{
-    document.getElementById('depositPreviewImg').src=rd.result;
-    document.getElementById('depositUploadBox').style.display='none';
-    document.getElementById('depositPreview').style.display='block';
-    document.getElementById('depositSubmit').disabled=false;
-  };
-  rd.readAsDataURL(file);
-}
-
-async function submitDepositOrder(){
-  const amountInput = document.getElementById('depositAmount').value;
-  const amount = Number(String(amountInput).replace(/[^\d]/g, ''));
-
-  if(!amount || isNaN(amount) || amount < 1000 || amount > 5000000){
-    toast('1 000 – 5 000 000 UZS oralig‘ida to‘g‘ri summa kiriting.');
-    return;
-  }
-  if(!selectedReceiptFile){
-    toast('Chek rasmini yuklang.');
-    return;
-  }
-  
-  const currentUser = window.Telegram?.WebApp?.initDataUnsafe?.user || tgUser || {};
-  let currentUserId = currentUser.id ? String(currentUser.id) : localStorage.getItem('test_user_id');
-  const currentUsername = currentUser.username ? currentUser.username : (currentUser.first_name || "Noma'lum");
-
-  if(!currentUserId){
-    currentUserId = "8121415074"; 
-    localStorage.setItem('test_user_id', currentUserId);
-  }
-
-  const b = document.getElementById('depositSubmit');
-  b.disabled = true;
-  b.textContent = 'YUBORILMOQDA...';
-
-  try {
-    const formData = new FormData();
-    formData.append('chat_id', ADMIN_CHAT_ID);
-    formData.append('photo', selectedReceiptFile);
-    formData.append('caption', `💳 YANGI TO'LOV CHEKI!\n\n👤 Foydalanuvchi: ${currentUsername} (ID: ${currentUserId})\n💰 Summa: ${amount.toLocaleString('uz-UZ')} UZS\n\nBalansni qo'shish uchun quyidagi tugmani bosing.`);
-    
-    const replyMarkup = {
-      inline_keyboard: [
-        [
-          { text: "✅ Balansni tasdiqlash", callback_data: "approve_" + currentUserId + "_" + amount },
-          { text: "❌ Rad etish", callback_data: "reject_" + currentUserId }
-        ]
-      ]
-    };
-    formData.append('reply_markup', JSON.stringify(replyMarkup));
-
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, {
-      method: 'POST',
-      body: formData
-    });
-    const data = await res.json();
-
-    if(data.ok){
-      document.getElementById('successItem').textContent = `${amount.toLocaleString('uz-UZ')} UZS`;
-      document.getElementById('successTarget').textContent = 'Chek adminga yuborildi';
-      showStarStep('successStep');
-    } else {
-      throw new Error(data.description || "Telegram'ga yuborishda xato");
-    }
-  } catch (err) {
-    console.error(err);
-    toast("Xatolik: " + (err.message || "Internet xatosi"));
-    b.disabled = false;
-    b.textContent = 'TO‘LOVNI YUBORISH';
-  }
-}
-
-async function submitBalancePurchase(){
-  const currentUser = window.Telegram?.WebApp?.initDataUnsafe?.user || tgUser || {};
-  let currentUserId = currentUser.id ? String(currentUser.id) : localStorage.getItem('test_user_id');
-
-  if(!currentUserId){
-    toast('Telegram foydalanuvchisi aniqlanmadi.');
-    return;
-  }
-  const buyBtn = document.getElementById('buyBtn');
-  buyBtn.disabled = true;
-  buyBtn.textContent = 'YUBORILMOQDA...';
-
-  try {
-    const userRef = db.collection('users').doc(currentUserId);
-    
-    await db.runTransaction(async (transaction) => {
-      const doc = await transaction.get(userRef);
-      let currentBalance = 0;
-      if(doc.exists){
-        currentBalance = Number(doc.data().balance || 0);
-      }
-      if(currentBalance < selectedPrice){
-        throw new Error('Balans yetarli emas!');
-      }
-      const newBalance = currentBalance - selectedPrice;
-      transaction.set(userRef, { balance: newBalance, username: currentUser.username || currentUser.first_name || '' }, { merge: true });
-    });
-
-    const itemName = selectedKind === 'stars' ? `${selectedStars} Stars` : 
-                     selectedKind === 'gift' ? selectedGiftName : 
-                     {"3m":'3 oy Premium',"6m":'6 oy Premium',"1y":'1 yil Premium'}[selectedPremiumKey];
-
-    let message = `⭐ YANGI SO‘ROV!\n\n👤 Xaridor: ${currentUser.username ? '@'+currentUser.username : (currentUser.first_name || 'Nomaʼlum')} (ID: ${currentUserId})\n📦 Mahsulot: ${itemName}\n🎯 Qabul qiluvchi: ${selectedRecipient}\n`;
-    
-    if(selectedKind === 'gift'){
-      let modeTitle = sendMode === 'anonim' ? '👻 Anonim' : '👑 CEO nomidan';
-      message += `🎯 Rejim: ${modeTitle}\n💬 Izoh: ${giftComment || 'Yo\'q'}\n`;
-    }
-    
-    message += `💰 Narxi: ${selectedPrice.toLocaleString('uz-UZ')} UZS`;
-
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: ADMIN_CHAT_ID,
-        text: message,
-        reply_markup: {
-          inline_keyboard: [
-            [
-              { text: "✅ So‘rovni bajarish", callback_data: "approve_order" },
-              { text: "❌ Bekor qilish", callback_data: "cancel_order" }
-            ]
-          ]
-        }
-      })
-    });
-    const data = await res.json();
-
-    if(data.ok){
-      document.getElementById('successItem').textContent = itemName;
-      document.getElementById('successTarget').textContent = selectedRecipient;
-      showStarStep('successStep');
-    } else {
-      throw new Error(data.description || "Telegram'ga yuborishda xato");
-    }
-  } catch(err) {
-    console.error(err);
-    toast(err.message || 'Xatolik yuz berdi.');
-    buyBtn.disabled = false;
-    buyBtn.textContent = 'SO‘ROV YUBORISH';
-  }
-}
-
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;
-  t.classList.add('show');
-  clearTimeout(window.__tt);
-  window.__tt=setTimeout(()=>t.classList.remove('show'),2600);
-}
-
-/* mining */
-function updateMiningUI(){document.getElementById('userCoins').textContent=coins.toLocaleString();document.getElementById('energyText').textContent=`${energy} / ${maxEnergy}`;document.getElementById('energyFill').style.width=`${Math.min(100,energy/maxEnergy*100)}%`;document.getElementById('btnMultitap').textContent=`${multitapCost} Coins`;document.getElementById('btnEnergy').textContent=`${energyCost} Coins`}
-function saveMining(){localStorage.setItem('m_coins',coins);localStorage.setItem('m_energy',energy);localStorage.setItem('m_maxEnergy',maxEnergy);localStorage.setItem('m_tapPower',tapPower);localStorage.setItem('m_multitapCost',multitapCost);localStorage.setItem('m_energyCost',energyCost)}
-function tapCoin(e){if(energy<tapPower)return;coins+=tapPower;energy-=tapPower;updateMiningUI();saveMining()}
-setInterval(()=>{if(energy<maxEnergy){energy++;updateMiningUI();}},1000)
-function buyMultitap(){if(coins<multitapCost){toast('Coins yetarli emas.');return}coins-=multitapCost;tapPower++;multitapCost=Math.floor(multitapCost*1.5);updateMiningUI();saveMining()}
-function buyEnergy(){if(coins<energyCost){toast('Coins yetarli emas.');return}coins-=energyCost;maxEnergy+=50;energy+=50;energyCost=Math.floor(energyCost*1.5);updateMiningUI();saveMining()}
-function switchTab(id,title,btn){document.querySelectorAll('#mineScreen .tab-content').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');document.getElementById('mineTitle').textContent=title}
-function requestExchange(cost){if(coins<cost){toast('Coins yetarli emas.');return}coins-=cost;saveMining();toast('Exchange so‘rovi yaratildi.')}
-
-/* puzzle */
-let puzzle=[1,2,3,4,5,6,7,8,0],solved=[1,2,3,4,5,6,7,8,0];
-function startPuzzle(){puzzle=[...solved];for(let k=0;k<100;k++){const e=puzzle.indexOf(0),m=[],r=Math.floor(e/3),c=e%3;if(r>0)m.push(e-3);if(r<2)m.push(e+3);if(c>0)m.push(e-1);if(c<2)m.push(e+1);const j=m[Math.floor(Math.random()*m.length)];[puzzle[e],puzzle[j]]=[puzzle[j],puzzle[e]]}renderPuzzle()}
-function renderPuzzle(){const box=document.getElementById('puzzle');box.innerHTML='';puzzle.forEach((v,i)=>{const b=document.createElement('button');b.className='tile';if(v===0)b.classList.add('empty');else{b.textContent=v;b.onclick=()=>movePuzzle(i)}box.appendChild(b)})}
-function movePuzzle(i){const e=puzzle.indexOf(0),m=[],r=Math.floor(e/3),c=e%3;if(r>0)m.push(e-3);if(r<2)m.push(e+3);if(c>0)m.push(e-1);if(c<2)m.push(e+1);if(!m.includes(i))return;[puzzle[e],puzzle[i]]=[puzzle[i],puzzle[e]];renderPuzzle()}
-
-/* xo */
-let xoSize=3,xo=[],human='X',ai='O',turn='X',xoOver=false;
-function selectSize(s,b){xoSize=s;document.querySelectorAll('.size').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
-function startXO(){showScreen('xoGame');xo=Array(xoSize*xoSize).fill('');human=Math.random()<.5?'X':'O';ai=human==='X'?'O':'X';turn='X';xoOver=false;document.getElementById('mySymbol').textContent=human;renderXO();document.getElementById('status').textContent=turn===human?'Your turn':'PC is thinking...';if(turn===ai)setTimeout(aiMove,350)}
-function renderXO(){const board=document.getElementById('board');board.innerHTML='';board.style.gridTemplateColumns=`repeat(${xoSize},1fr)`;xo.forEach((v,i)=>{const b=document.createElement('button');b.className='cell';if(v){b.textContent=v;b.classList.add(v.toLowerCase())}b.onclick=()=>humanMove(i);board.appendChild(b)})}
-function checkXO(p){const n=xoSize;for(let r=0;r<n;r++){let ok=true;for(let c=0;c<n;c++)if(xo[r*n+c]!==p)ok=false;if(ok)return true}for(let c=0;c<n;c++){let ok=true;for(let r=0;r<n;r++)if(xo[r*n+c]!==p)ok=false;if(ok)return true}let ok=true;for(let i=0;i<n;i++)if(xo[i*n+i]!==p)ok=false;if(ok)return true;ok=true;for(let i=0;i<n;i++)if(xo[i*n+(n-1-i)]!==p)ok=false;return ok}
-function humanMove(i){if(xoOver||turn!==human||xo[i])return;xo[i]=human;if(checkXO(human)){xoOver=true;renderXO();toast('Siz yutdingiz!');return}if(xo.every(Boolean)){xoOver=true;toast('Durrang!');return}turn=ai;document.getElementById('status').textContent='PC is thinking...';renderXO();setTimeout(aiMove,280)}
-function aiMove(){if(xoOver)return;const a=xo.map((v,i)=>v===''?i:null).filter(v=>v!==null);if(!a.length)return;let move;for(const i of a){xo[i]=ai;if(checkXO(ai)){xo[i]='';move=i;break}xo[i]=""}if(move===undefined)for(const i of a){xo[i]=human;if(checkXO(human)){xo[i]='';move=i;break}xo[i]=""}if(move===undefined){const c=Math.floor(xo.length/2);move=xo[c]===''?c:a[Math.floor(Math.random()*a.length)]}xo[move]=ai;if(checkXO(ai)){xoOver=true;renderXO();toast('PC yutdi.');return}if(xo.every(Boolean)){xoOver=true;toast('Durrang!');return}turn=human;document.getElementById('status').textContent='Your turn';renderXO()}
-
-goHome();
-updateMiningUI();
-</script>
-</body>
-</html>
+document.addEventListener('click',e=>{if(e.target.closest('button,.product,.reel-bottom,.reel-img'))buzz();const b=e.target.closest('.reel-action');if(!b)return;b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),600)},true);
+function boot(){let cached;try{cached=JSON.parse(localStorage.getItem('benix_catalog_cache')||'null')}catch{}if(cached?.products?.length){products=cached.products;likes=cached.likes||[];sharedCounts=cached.counts||{};reelComments=cached.comments||{};render()}else{$('view').innerHTML='<div class="line"><span class="sectiontitle">'+tr('Kolleksiya','Коллекция')+'</span><span class="loading-dot"></span></div><div class="grid">'+Array.from({length:4},()=>'<div class="glass skeleton"><div></div><i></i><i></i></div>').join('')+'</div>'}load()}boot();
+</script></body></html>
